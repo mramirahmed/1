@@ -413,13 +413,14 @@
             <span>تثبيت التطبيق</span>
           </button>
 
-          <div id="guestAuthButtons" class="flex items-center gap-1.5 sm:gap-2">
-            <button type="button" onclick="openAuthModal('login')" class="btn-primary px-3 sm:px-5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+          <div id="guestAuthButtons" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1 sm:gap-2 shrink-0">
+            <button type="button" onclick="openAuthModal('login')" class="btn-primary px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap">
               <i class="fa-solid fa-right-to-bracket"></i>
               <span>دخول</span>
             </button>
-            <button type="button" onclick="openAuthModal('signup')" class="px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl liquid-glass text-xs sm:text-sm font-extrabold hover:border-theme transition">
-              حساب جديد
+            <button type="button" onclick="openAuthModal('signup')" class="px-3 sm:px-4 py-1 sm:py-2.5 rounded-xl sm:rounded-2xl bg-theme-soft border border-theme/40 text-theme hover:bg-theme hover:text-white text-[11px] sm:text-sm font-black flex items-center justify-center gap-1 whitespace-nowrap transition">
+              <i class="fa-solid fa-user-plus text-[10px] sm:text-xs"></i>
+              <span>حساب جديد</span>
             </button>
           </div>
 
