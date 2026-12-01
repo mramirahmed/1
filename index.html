@@ -531,26 +531,64 @@
       <div id="teachersCarouselDots" class="flex items-center justify-center gap-2 mt-4"></div>
     </section>
 
-    <!-- Grades & Stages Section -->
+    <!-- Grades & Stages Section (With Scroll Buttons for Mobile & Desktop) -->
     <section id="gradesSection" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-        <span class="px-3.5 py-1 rounded-full bg-theme-soft text-theme text-xs font-black">اختر صفك أو مرحلتك الدراسية</span>
-        <h2 id="gradesSectionTitle" class="text-xl sm:text-3xl font-black mt-2">السنين والمراحل الدراسية</h2>
-        <p id="gradesSectionSub" class="text-xs sm:text-sm text-slate-500 font-bold mt-1">محتوى مخصص ومصمم بدقة لكل صف ومرحلة تعليمية</p>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8">
+        <div class="text-center sm:text-right">
+          <span class="px-3.5 py-1 rounded-full bg-theme-soft text-theme text-xs font-black">اختر صفك أو مرحلتك الدراسية</span>
+          <h2 id="gradesSectionTitle" class="text-xl sm:text-3xl font-black mt-2">السنين والمراحل الدراسية</h2>
+          <p id="gradesSectionSub" class="text-xs sm:text-sm text-slate-500 font-bold mt-1">محتوى مخصص ومصمم بدقة لكل صف ومرحلة تعليمية</p>
+        </div>
+        <!-- Scroll Buttons for Grades Cards -->
+        <div class="flex items-center justify-center sm:justify-end gap-2">
+          <button type="button" onclick="scrollGradesGrid('right')" title="تمرير لليمين" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl liquid-glass hover:border-theme text-theme flex items-center justify-center shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+          </button>
+          <button type="button" onclick="scrollGradesGrid('left')" title="تمرير لليسار" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl liquid-glass hover:border-theme text-theme flex items-center justify-center shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+          </button>
+        </div>
       </div>
-      <div id="gradesGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6"></div>
+      <div id="gradesGrid" class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-2"></div>
     </section>
 
-    <!-- Courses Section (Horizontal Swipeable Filter Pills on Mobile) -->
+    <!-- Courses Section (With Dedicated Left/Right Scroll Arrows + Filter Pills) -->
     <section id="coursesSection" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 mb-6">
-        <div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 mb-5">
+        <div class="shrink-0">
           <h2 id="coursesSectionTitle" class="text-xl sm:text-3xl font-black">أحدث الكورسات والمراجعات</h2>
           <p class="text-xs sm:text-sm text-slate-500 font-bold mt-1">اختر الكورس المناسب واشترك بالمحفظة أو بكود التفعيل الفوري</p>
         </div>
-        <div id="courseFilterButtonsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Horizontal Filter Pills with Explicit Scroll Buttons -->
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-full lg:max-w-2xl">
+          <button type="button" onclick="scrollGradeFilters('right')" title="تمرير الصفوف لليمين" class="w-9 h-9 rounded-2xl liquid-glass hover:border-theme text-theme flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+          <div id="courseFilterButtonsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-1 scroll-smooth flex-1"></div>
+          <button type="button" onclick="scrollGradeFilters('left')" title="تمرير الصفوف لليسار" class="w-9 h-9 rounded-2xl liquid-glass hover:border-theme text-theme flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+        </div>
       </div>
-      <div id="coursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+
+      <!-- Courses Horizontal Scroll Bar & Controls -->
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <span class="text-xs font-extrabold text-slate-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-arrows-left-right text-theme"></i>
+          <span>اسحب أو استخدم الأسهم للتنقل بين الكورسات</span>
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="scrollCoursesGrid('right')" title="تمرير الكورسات لليمين" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl liquid-glass hover:border-theme text-theme flex items-center justify-center shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+          </button>
+          <button type="button" onclick="scrollCoursesGrid('left')" title="تمرير الكورسات لليسار" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl liquid-glass hover:border-theme text-theme flex items-center justify-center shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="coursesGrid" class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 pt-1 scroll-smooth"></div>
     </section>
 
     <!-- Platform Features Section -->
@@ -628,11 +666,11 @@
       <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
         <div class="text-center mb-2">
           <h3 class="text-lg sm:text-xl font-black">مرحباً بعودتك إلى منصة الحوت</h3>
-          <p class="text-xs text-slate-500 font-bold mt-1">أدخل رقم الهاتف أو كود الطالب (أو بريد المعلم) وكلمة المرور</p>
+          <p class="text-xs text-slate-500 font-bold mt-1">أدخل رقم تليفون الطالب أو كود الطالب (أو بريد المعلم) وكلمة المرور</p>
         </div>
 
         <div>
-          <label class="block text-xs font-extrabold mb-1.5">رقم الهاتف أو كود الطالب (أو بريد المعلم)</label>
+          <label class="block text-xs font-extrabold mb-1.5">رقم التليفون أو كود الطالب (أو بريد المعلم)</label>
           <input id="loginPhone" type="text" required placeholder="مثال: 010xxxxxxxx أو HOOT-1001" class="w-full px-4 py-3 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold" />
         </div>
 
@@ -1000,6 +1038,22 @@
         }
       } catch (err) {}
 
+      // Phone Number Normalization Helper (Converts Arabic/Eastern digits, strips spaces & +2 prefix)
+      function normalizePhoneDigits(raw) {
+        if (raw === null || raw === undefined) return '';
+        let str = String(raw).trim();
+        const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+        const persianNums = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+        for (let i = 0; i < 10; i++) {
+          str = str.replace(new RegExp(arabicNums[i], 'g'), String(i));
+          str = str.replace(new RegExp(persianNums[i], 'g'), String(i));
+        }
+        str = str.replace(/[\s\-().+]/g, '');
+        if (str.startsWith('00201')) str = str.slice(3);
+        else if (str.startsWith('201') && str.length === 12) str = str.slice(1);
+        return str;
+      }
+
       // Media Reference Obfuscation
       function encodeMediaRef(rawUrl) {
         if (!rawUrl) return '';
@@ -1091,10 +1145,18 @@
       }
       async function verifySecret(inputPlain, storedValue) {
         if (!storedValue) return false;
+        const rawInput = String(inputPlain);
+        const trimmedInput = rawInput.trim();
         if (String(storedValue).startsWith('sha256_') || String(storedValue).startsWith('fnv_')) {
-          return (await hashSecret(inputPlain)) === storedValue;
+          const h1 = await hashSecret(rawInput);
+          if (h1 === storedValue) return true;
+          if (trimmedInput !== rawInput) {
+            const h2 = await hashSecret(trimmedInput);
+            if (h2 === storedValue) return true;
+          }
+          return false;
         }
-        return String(inputPlain) === String(storedValue);
+        return rawInput === String(storedValue) || trimmedInput === String(storedValue).trim();
       }
 
       function isAuthorizedAdmin() {
@@ -1525,7 +1587,7 @@
         reader.readAsDataURL(file);
       }
 
-      // 9. Authentication & Student Registration
+      // 9. Authentication & Student Registration (Hardened Phone & Code Login)
       window.openAuthModal = function (tab = 'login') {
         populateSignupGradesSelect();
         switchAuthTab(tab);
@@ -1571,57 +1633,112 @@
 
       window.handleLoginSubmit = async function (e) {
         e.preventDefault();
-        const loginId = document.getElementById('loginPhone').value.trim();
-        const pass = document.getElementById('loginPassword').value.trim();
+        const rawLoginId = document.getElementById('loginPhone').value.trim();
+        const pass = document.getElementById('loginPassword').value;
         const btn = document.getElementById('loginSubmitBtn');
         btn.disabled = true; btn.textContent = 'جاري التحقق بأمان...';
 
         try {
-          if (loginId.includes('@') && firebaseAuth) {
-            const cred = await firebaseAuth.signInWithEmailAndPassword(loginId, pass);
-            if (cred.user && cred.user.uid === ADMIN_UID) {
-              closeModal('authModal');
-              showToast(`أهلاً بك يا ${appState.adminProfile.name} في لوحة التحكم المؤمّنة!`, 'success');
-              return;
-            } else {
-              await firebaseAuth.signOut();
-              showToast('هذا البريد غير مصرح له بصلاحيات الإدارة', 'error');
+          // Ensure Firebase Auth session exists before reading database
+          if (firebaseAuth && !firebaseAuth.currentUser) {
+            try { await firebaseAuth.signInAnonymously(); } catch (authErr) {}
+          }
+
+          // Teacher / Admin Login via Email
+          if (rawLoginId.includes('@') && firebaseAuth) {
+            try {
+              const cred = await firebaseAuth.signInWithEmailAndPassword(rawLoginId, pass.trim());
+              if (cred.user && cred.user.uid === ADMIN_UID) {
+                closeModal('authModal');
+                showToast(`أهلاً بك يا ${appState.adminProfile.name} في لوحة التحكم المؤمّنة!`, 'success');
+                return;
+              } else {
+                await firebaseAuth.signOut();
+                showToast('هذا البريد غير مصرح له بصلاحيات الإدارة', 'error');
+                return;
+              }
+            } catch (adminErr) {
+              showToast('تعذر دخول المعلم: تأكد من البريد الإلكتروني وكلمة المرور', 'error');
               return;
             }
           }
 
-          const student = appState.students.find(st => st.phone === loginId || st.studentCode.toUpperCase() === loginId.toUpperCase());
-          if (student && await verifySecret(pass, student.password)) {
-            if (student.suspended) { showToast('عذراً، هذا الحساب موقوف مؤقتاً.', 'error'); return; }
-            const devId = getCurrentDeviceId();
-            if (!Array.isArray(student.activeDevices)) student.activeDevices = [];
-            const existingDev = student.activeDevices.find(d => d.deviceId === devId);
-            const maxDevs = Number(student.maxDevices || 2);
-            const devLabel = getDeviceLabel();
+          // Student Login via Phone Number or Student Code
+          const normalizedInputPhone = normalizePhoneDigits(rawLoginId);
+          const normalizedInputCode = rawLoginId.toUpperCase().replace(/\s+/g, '');
 
-            if (!existingDev) {
-              if (student.activeDevices.length >= maxDevs) { showToast(`تم الوصول للحد الأقصى للأجهزة (${maxDevs}).`, 'error'); return; }
-              student.activeDevices.push({ deviceId: devId, label: devLabel, loginAt: new Date().toLocaleString('ar-EG', { hour12: true }) });
-            } else {
-              existingDev.loginAt = new Date().toLocaleString('ar-EG', { hour12: true });
-            }
+          // Refresh students list directly from Firebase if local list is empty
+          let studentsPool = appState.students;
+          if ((!studentsPool || !studentsPool.length) && firebaseDb) {
+            try {
+              const snap = await firebaseDb.ref('alhoot_students_v4').once('value');
+              studentsPool = toCleanArray(snap.val());
+              if (studentsPool.length) appState.students = studentsPool;
+            } catch (dbErr) {}
+          }
 
-            appendStudentActivityLog(student, 'login', 'تسجيل دخول إلى المنصة', `الجهاز: ${devLabel}`);
-            if (currentFbUser) student.authUid = currentFbUser.uid;
-            await saveStudentRecord(student);
+          const student = studentsPool.find(st => {
+            const stPhone = normalizePhoneDigits(st.phone);
+            const stCode = String(st.studentCode || '').toUpperCase().replace(/\s+/g, '');
+            return (normalizedInputPhone && stPhone === normalizedInputPhone) ||
+                   (normalizedInputCode && stCode === normalizedInputCode);
+          });
 
-            currentUser = { role: 'student', id: student.id, studentCode: student.studentCode, name: student.name, phone: student.phone, grade: student.grade, expiresAt: Date.now() + 12 * 60 * 60 * 1000 };
-            safeSetStorage(sessionStorage, 'alhoot_current_user', JSON.stringify(currentUser));
-            closeModal('authModal');
-            updateAuthUI();
-            renderPublicSections();
-            showToast(`مرحباً يا ${student.name}! كودك الخاص: ${student.studentCode}`, 'success');
+          if (!student) {
+            showToast('رقم التليفون أو كود الطالب غير مسجل بالمنصة!', 'error');
             return;
           }
 
-          showToast('بيانات الدخول غير صحيحة', 'error');
+          const isPassValid = await verifySecret(pass, student.password);
+          if (!isPassValid) {
+            showToast('كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى', 'error');
+            return;
+          }
+
+          if (student.suspended) {
+            showToast('عذراً، هذا الحساب موقوف مؤقتاً. تواصل مع إدارة المنصة.', 'error');
+            return;
+          }
+
+          const devId = getCurrentDeviceId();
+          if (!Array.isArray(student.activeDevices)) student.activeDevices = [];
+          const existingDev = student.activeDevices.find(d => d.deviceId === devId);
+          const maxDevs = Number(student.maxDevices || 2);
+          const devLabel = getDeviceLabel();
+
+          if (!existingDev) {
+            if (student.activeDevices.length >= maxDevs) {
+              showToast(`تم الوصول للحد الأقصى للأجهزة (${maxDevs}). اطلب من المعلم إخراجك من الأجهزة القديمة.`, 'error');
+              return;
+            }
+            student.activeDevices.push({ deviceId: devId, label: devLabel, loginAt: new Date().toLocaleString('ar-EG', { hour12: true }) });
+          } else {
+            existingDev.loginAt = new Date().toLocaleString('ar-EG', { hour12: true });
+          }
+
+          // Normalize stored phone if needed
+          if (normalizedInputPhone) student.phone = normalizedInputPhone;
+
+          appendStudentActivityLog(student, 'login', 'تسجيل دخول إلى المنصة', `الجهاز: ${devLabel}`);
+          if (currentFbUser) student.authUid = currentFbUser.uid;
+          await saveStudentRecord(student);
+
+          currentUser = {
+            role: 'student',
+            id: student.id,
+            studentCode: student.studentCode,
+            name: student.name,
+            phone: student.phone,
+            grade: student.grade,
+            expiresAt: Date.now() + 12 * 60 * 60 * 1000
+          };
+          safeSetStorage(sessionStorage, 'alhoot_current_user', JSON.stringify(currentUser));
+          closeModal('authModal');
+          updateAuthUI();
+          renderPublicSections();
+          showToast(`مرحباً يا ${student.name}! كودك الخاص: ${student.studentCode}`, 'success');
         } catch (err) {
-          showToast('تعذر تسجيل الدخول: تأكد من البريد وكلمة المرور', 'error');
+          showToast('حدث خطأ أثناء تسجيل الدخول، تأكد من اتصال الإنترنت وحاول مجدداً', 'error');
         } finally {
           btn.disabled = false; btn.textContent = 'دخول إلى المنصة';
         }
@@ -1630,16 +1747,26 @@
       window.handleSignupSubmit = async function (e) {
         e.preventDefault();
         const name = document.getElementById('signupName').value.trim();
-        const phone = document.getElementById('signupPhone').value.trim();
-        const parentPhone = document.getElementById('signupParentPhone').value.trim();
+        const phone = normalizePhoneDigits(document.getElementById('signupPhone').value);
+        const parentPhone = normalizePhoneDigits(document.getElementById('signupParentPhone').value);
         const grade = document.getElementById('signupGrade').value;
         const email = document.getElementById('signupEmail').value.trim();
         const password = document.getElementById('signupPassword').value;
         const confirm = document.getElementById('signupConfirmPassword').value;
 
+        if (phone.length < 10) { showToast('يرجى إدخال رقم هاتف طالب صحيح (11 رقم)', 'error'); return; }
         if (password.length < 4) { showToast('كلمة المرور يجب أن تكون 4 أحرف على الأقل', 'error'); return; }
         if (password !== confirm) { showToast('كلمتا المرور غير متطابقتين!', 'error'); return; }
-        if (appState.students.some(st => st.phone === phone)) { showToast('رقم هاتف الطالب مسجل بالفعل', 'error'); switchAuthTab('login'); return; }
+        if (appState.students.some(st => normalizePhoneDigits(st.phone) === phone)) {
+          showToast('رقم هاتف الطالب مسجل بالفعل، سجّل الدخول مباشرة', 'error');
+          switchAuthTab('login');
+          document.getElementById('loginPhone').value = phone;
+          return;
+        }
+
+        if (firebaseAuth && !firebaseAuth.currentUser) {
+          try { await firebaseAuth.signInAnonymously(); } catch (err) {}
+        }
 
         const maxExisting = appState.students.reduce((max, s) => {
           const n = parseInt(String(s.studentCode || '').replace(/[^0-9]/g, ''), 10);
@@ -1744,7 +1871,39 @@
         renderPublicSections();
       };
 
-      // 10. Storefront Rendering
+      // 10. Storefront Rendering & Grade Scrolling Controls
+      window.scrollGradeFilters = function (direction) {
+        const container = document.getElementById('courseFilterButtonsContainer');
+        if (!container) return;
+        const step = direction === 'left' ? -240 : 240;
+        container.scrollBy({ left: step, behavior: 'smooth' });
+      };
+
+      window.scrollCoursesGrid = function (direction) {
+        const grid = document.getElementById('coursesGrid');
+        if (!grid) return;
+        const step = direction === 'left' ? -340 : 340;
+        grid.scrollBy({ left: step, behavior: 'smooth' });
+      };
+
+      window.scrollGradesGrid = function (direction) {
+        const grid = document.getElementById('gradesGrid');
+        if (!grid) return;
+        if (grid.scrollWidth > grid.clientWidth + 10) {
+          const step = direction === 'left' ? -260 : 260;
+          grid.scrollBy({ left: step, behavior: 'smooth' });
+        } else {
+          // On desktop where all cards are visible, cycle selection or highlight next grade
+          const grades = appState.grades || [];
+          if (!grades.length) return;
+          const idx = grades.findIndex(g => g.id === activeCourseFilter);
+          const nextIdx = direction === 'left'
+            ? (idx + 1) % grades.length
+            : (idx - 1 + grades.length) % grades.length;
+          selectGradeAndScroll(grades[nextIdx].id);
+        }
+      };
+
       function getGradeLabel(gradeId) { const g = appState.grades.find(item => item.id === gradeId); return g ? g.name : 'مرحلة دراسية'; }
       function isCourseUnlocked(courseId) {
         if (isAuthorizedAdmin()) return true;
@@ -1786,7 +1945,7 @@
           const gradeImg = sanitizeUrl(g.image) !== '#' ? sanitizeUrl(g.image) : createGradeSvgCover(g.name, g.description);
           const coursesCount = appState.courses.filter(c => c.gradeId === g.id && c.published !== false).length;
           return `
-            <div onclick="selectGradeAndScroll('${escapeHtml(g.id)}')" class="cursor-pointer liquid-glass liquid-card-hover rounded-[26px] sm:rounded-[32px] p-2.5 sm:p-4 group">
+            <div onclick="selectGradeAndScroll('${escapeHtml(g.id)}')" class="w-[74%] sm:w-auto shrink-0 snap-start cursor-pointer liquid-glass liquid-card-hover rounded-[26px] sm:rounded-[32px] p-2.5 sm:p-4 group">
               <div class="aspect-square w-full rounded-[20px] sm:rounded-[24px] overflow-hidden relative mb-2.5 sm:mb-4 bg-slate-900">
                 <img src="${gradeImg}" alt="${escapeHtml(g.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 <span class="absolute top-2 right-2 sm:top-3 sm:right-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-black border border-white/15">
@@ -1827,14 +1986,14 @@
         const visibleCourses = appState.courses.filter(c => c.published !== false);
         const filtered = activeCourseFilter === 'all' ? visibleCourses : visibleCourses.filter(c => c.gradeId === activeCourseFilter);
         const coursesGrid = document.getElementById('coursesGrid');
-        if (!filtered.length) { coursesGrid.innerHTML = `<div class="col-span-full text-center py-12 liquid-glass rounded-3xl font-bold text-slate-500">لا توجد كورسات مضافة في هذا القسم حالياً.</div>`; return; }
+        if (!filtered.length) { coursesGrid.innerHTML = `<div class="w-full text-center py-12 liquid-glass rounded-3xl font-bold text-slate-500">لا توجد كورسات مضافة في هذا القسم حالياً.</div>`; return; }
 
         coursesGrid.innerHTML = filtered.map(c => {
           const lessons = c.lessons || [], exams = c.exams || [], unlocked = isCourseUnlocked(c.id), freeLesson = lessons.find(l => l.isFree);
           const gradeName = getGradeLabel(c.gradeId);
           const coverUrl = sanitizeUrl(c.coverImage) !== '#' ? sanitizeUrl(c.coverImage) : createDefaultCourseCover(c.title, gradeName);
           return `
-            <div class="course-card-interactive liquid-glass liquid-card-hover rounded-[28px] sm:rounded-[30px] overflow-hidden flex flex-col justify-between group border border-white/40 dark:border-slate-800">
+            <div class="w-[82%] sm:w-[330px] lg:w-[360px] shrink-0 snap-start course-card-interactive liquid-glass liquid-card-hover rounded-[28px] sm:rounded-[30px] overflow-hidden flex flex-col justify-between group border border-white/40 dark:border-slate-800">
               <div>
                 <div onclick="${unlocked ? `attemptEnterCourse('${escapeHtml(c.id)}')` : (freeLesson ? `openCoursePlayer('${escapeHtml(c.id)}', '${escapeHtml(freeLesson.id)}')` : `purchaseCourseWithWallet('${escapeHtml(c.id)}')`)}" class="course-cover-wrapper bg-slate-900 cursor-pointer">
                   <img src="${coverUrl}" alt="${escapeHtml(c.title)}" loading="lazy" class="course-cover-img" />
@@ -1878,7 +2037,14 @@
         }).join('');
       }
 
-      window.selectGradeAndScroll = function (gradeId) { filterCourses(gradeId); document.getElementById('coursesSection').scrollIntoView({ behavior: 'smooth' }); };
+      window.selectGradeAndScroll = function (gradeId) {
+        filterCourses(gradeId);
+        document.getElementById('coursesSection').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          const activeBtn = document.querySelector(`#courseFilterButtonsContainer [data-filter="${gradeId}"]`);
+          if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }, 120);
+      };
       window.filterCourses = function (gradeId) {
         activeCourseFilter = gradeId;
         renderPublicSections();
@@ -2587,12 +2753,13 @@
 
       function getFilteredStudentsList() {
         const q = studentSearchQuery.trim().toLowerCase();
+        const qDigits = normalizePhoneDigits(studentSearchQuery);
         return appState.students.filter(st => {
           const matchesGrade = studentGradeFilter === 'all' || st.grade === studentGradeFilter;
           if (!matchesGrade) return false;
           if (!q) return true;
-          const phoneMatch = String(st.phone || '').toLowerCase().includes(q);
-          const parentPhoneMatch = String(st.parentPhone || '').toLowerCase().includes(q);
+          const phoneMatch = String(st.phone || '').toLowerCase().includes(q) || (qDigits && normalizePhoneDigits(st.phone).includes(qDigits));
+          const parentPhoneMatch = String(st.parentPhone || '').toLowerCase().includes(q) || (qDigits && normalizePhoneDigits(st.parentPhone).includes(qDigits));
           const codeMatch = String(st.studentCode || '').toLowerCase().includes(q);
           const nameMatch = String(st.name || '').toLowerCase().includes(q);
           return phoneMatch || parentPhoneMatch || codeMatch || nameMatch;
@@ -2706,7 +2873,6 @@
 
         document.getElementById('studentReportModalBody').innerHTML = `
           <div class="space-y-5">
-            <!-- Export Action Toolbar -->
             <div class="p-3.5 rounded-2xl bg-theme-soft border border-theme/30 flex flex-wrap items-center justify-between gap-2 no-print">
               <div class="text-xs font-black text-theme"><i class="fa-solid fa-file-export ml-1"></i> خيارات تصدير ومشاركة التقرير:</div>
               <div class="flex flex-wrap items-center gap-2">
@@ -2725,9 +2891,7 @@
               </div>
             </div>
 
-            <!-- Printable Report Canvas -->
             <div id="printableReportArea" class="space-y-5 rounded-3xl p-4 sm:p-6 bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
-              <!-- Report Header -->
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
                 <div>
                   <div class="text-lg sm:text-xl font-black text-theme">${escapeHtml(appState.settings.platformName)} — ${escapeHtml(appState.settings.supervisor)}</div>
@@ -2738,7 +2902,6 @@
                 </div>
               </div>
 
-              <!-- Student Profile Summary Grid -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
                   <div class="text-slate-500 font-bold">اسم الطالب</div>
@@ -2758,7 +2921,6 @@
                 </div>
               </div>
 
-              <!-- KPI Metrics -->
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
                 <div class="p-3 rounded-2xl border border-theme/25 bg-theme-soft">
                   <div class="text-xl font-black text-theme">${data.enrolledList.length}</div>
@@ -2782,7 +2944,6 @@
                 </div>
               </div>
 
-              <!-- 1. Enrolled Courses -->
               <div>
                 <h4 class="text-xs sm:text-sm font-black mb-2 text-theme"><i class="fa-solid fa-book-open ml-1"></i> الكورسات المشترك بها (${data.enrolledList.length})</h4>
                 <div class="flex flex-wrap gap-2">
@@ -2792,7 +2953,6 @@
                 </div>
               </div>
 
-              <!-- 2. Exam Scores Table -->
               <div>
                 <h4 class="text-xs sm:text-sm font-black mb-2 text-amber-600"><i class="fa-solid fa-file-pen ml-1"></i> سجل درجات الامتحانات (${data.examRecords.length})</h4>
                 ${data.examRecords.length ? `
@@ -2815,7 +2975,6 @@
                   </div>` : `<p class="text-xs text-slate-500 font-bold">لم يؤدِّ الطالب أي امتحانات إلكترونية بعد.</p>`}
               </div>
 
-              <!-- 3. Watched Lessons Table -->
               <div>
                 <h4 class="text-xs sm:text-sm font-black mb-2 text-sky-600"><i class="fa-solid fa-circle-play ml-1"></i> سجل مشاهدة المحاضرات (${data.watchRecords.length})</h4>
                 ${data.watchRecords.length ? `
@@ -2837,7 +2996,6 @@
                   </div>` : `<p class="text-xs text-slate-500 font-bold">لا توجد مشاهدات مسجلة بعد.</p>`}
               </div>
 
-              <!-- 4. Center Attendance & Payments -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <h4 class="text-xs sm:text-sm font-black mb-2 text-purple-600"><i class="fa-solid fa-qrcode ml-1"></i> حضور السنتر (${data.studentAttendance.length})</h4>
@@ -2857,7 +3015,6 @@
                 </div>
               </div>
 
-              <!-- 5. Chronological Activity Timeline -->
               <div>
                 <h4 class="text-xs sm:text-sm font-black mb-2"><i class="fa-solid fa-clock-rotate-left text-theme ml-1"></i> السجل الزمني التفصيلي لكل حركات الطالب (${data.activities.length})</h4>
                 <div class="space-y-1.5 max-h-56 overflow-y-auto">
@@ -2967,7 +3124,7 @@
         const st = appState.students.find(s => s.id === studentId);
         if (!st) return;
         const d = buildStudentReportDataset(st);
-        let targetPhone = String(st.parentPhone || st.phone || '').replace(/[^0-9]/g, '');
+        let targetPhone = normalizePhoneDigits(st.parentPhone || st.phone || '');
         if (targetPhone.startsWith('01')) targetPhone = '2' + targetPhone;
 
         const msg = [
@@ -3095,7 +3252,6 @@
               </div>
             </div>
 
-            <!-- Granular Course Access Control -->
             <div class="p-3.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-theme"><i class="fa-solid fa-unlock-keyhole ml-1"></i> التحكم في الكورسات المفعّلة للطالب:</span>
@@ -3116,7 +3272,6 @@
               </div>
             </div>
 
-            <!-- Teacher Notes & Account Suspension -->
             <div>
               <label class="block text-xs font-extrabold mb-1">ملاحظات المعلم عن الطالب (تظهر في ملفه)</label>
               <textarea id="editStNotes" rows="2" placeholder="مثال: طالب متميز / يحتاج متابعة في الواجبات..." class="w-full px-4 py-2 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${escapeHtml(st.adminNotes || '')}</textarea>
@@ -3140,10 +3295,10 @@
         const st = appState.students.find(s => s.id === studentId);
         if (!st) return;
 
-        const newPhone = document.getElementById('editStPhone').value.trim();
+        const newPhone = normalizePhoneDigits(document.getElementById('editStPhone').value);
         const newCode = document.getElementById('editStCode').value.trim().toUpperCase();
 
-        if (appState.students.some(other => other.id !== studentId && other.phone === newPhone)) {
+        if (appState.students.some(other => other.id !== studentId && normalizePhoneDigits(other.phone) === newPhone)) {
           showToast('رقم الهاتف الجديد مسجل لطالب آخر بالفعل!', 'error');
           return;
         }
@@ -3155,7 +3310,7 @@
         st.name = document.getElementById('editStName').value.trim();
         st.studentCode = newCode;
         st.phone = newPhone;
-        st.parentPhone = document.getElementById('editStParentPhone').value.trim();
+        st.parentPhone = normalizePhoneDigits(document.getElementById('editStParentPhone').value);
         st.email = document.getElementById('editStEmail').value.trim();
         st.grade = document.getElementById('editStGrade').value;
         st.groupId = document.getElementById('editStGroup').value;
@@ -3209,7 +3364,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <div>
                     <h3 class="text-base sm:text-lg font-black"><i class="fa-solid fa-plus-circle text-theme ml-1.5"></i> إنشاء صف دراسي أو مرحلة جديدة</h3>
-                    <p class="text-xs text-slate-500 font-bold mt-0.5">يمكنك إضافة عدد غير محدود من الصفوف والمراحل التعليمية وتخصيص صورة غلاف لكل مرحلة</p>
+                    <p class="text-xs text-slate-500 font-bold mt-0.5">يمكنك إضافة صفوف جديدة وتعديل ترتيب ظهورها للطلاب في الصفحة الرئيسية</p>
                   </div>
                   <span class="px-3 py-1 rounded-full bg-theme-soft text-theme text-xs font-black">إجمالي المراحل: ${appState.grades.length}</span>
                 </div>
@@ -3242,17 +3397,25 @@
                 </form>
               </div>
 
+              <!-- Reorder & Manage Grades Grid -->
+              <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-xs font-extrabold text-sky-700 dark:text-sky-300 flex items-center gap-2">
+                <i class="fa-solid fa-arrows-up-down-left-right text-base"></i>
+                <span>لتغيير ترتيب ظهور الصفوف في الصفحة الرئيسية وشريط الكورسات: استخدم أزرار التقديم والتأخير (← / →) أو اختر رقم الترتيب مباشرة.</span>
+              </div>
+
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 ${appState.grades.map((g, idx) => {
                   const gImg = sanitizeUrl(g.image) !== '#' ? sanitizeUrl(g.image) : createGradeSvgCover(g.name, g.description);
                   const relatedCourses = appState.courses.filter(c => c.gradeId === g.id).length;
                   const relatedStudents = appState.students.filter(s => s.grade === g.id).length;
+                  const isFirst = idx === 0;
+                  const isLast = idx === appState.grades.length - 1;
                   return `
                     <div class="liquid-glass rounded-3xl p-4 flex flex-col justify-between gap-4 border border-slate-200/60 dark:border-slate-800">
                       <div>
                         <div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 mb-3">
                           <img src="${gImg}" alt="${escapeHtml(g.name)}" class="w-full h-full object-cover" />
-                          <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-slate-950/75 text-white text-[10px] font-black">المرحلة #${idx + 1}</span>
+                          <span class="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-950/80 text-white text-[11px] font-black border border-white/15">الترتيب #${idx + 1}</span>
                         </div>
                         <h4 class="text-base font-black">${escapeHtml(g.name)}</h4>
                         <p class="text-xs text-slate-500 font-bold mt-1 line-clamp-2">${escapeHtml(g.description || '')}</p>
@@ -3262,13 +3425,33 @@
                         </div>
                       </div>
 
-                      <div class="flex items-center gap-2 pt-3 border-t border-slate-200/60 dark:border-slate-800">
-                        <button type="button" onclick="openEditGradeModal('${escapeHtml(g.id)}')" class="flex-1 btn-primary py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
-                          <i class="fa-solid fa-pen-to-square"></i><span>تعديل الاسم والصورة</span>
-                        </button>
-                        <button type="button" onclick="adminDeleteGrade('${escapeHtml(g.id)}')" title="حذف المرحلة" class="px-3 py-2.5 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white transition text-xs font-extrabold">
-                          <i class="fa-solid fa-trash"></i>
-                        </button>
+                      <div class="space-y-2 pt-3 border-t border-slate-200/60 dark:border-slate-800">
+                        <!-- Reorder Controls -->
+                        <div class="flex items-center justify-between gap-1.5 bg-slate-100/80 dark:bg-slate-900/80 p-2 rounded-2xl">
+                          <button type="button" ${isFirst ? 'disabled' : ''} onclick="moveGradeOrder(${idx}, -1)" title="تقديم للأمام" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-extrabold disabled:opacity-40 hover:border-theme transition flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-right text-theme"></i><span>تقديم</span>
+                          </button>
+
+                          <div class="flex items-center gap-1 text-[11px] font-black">
+                            <span>رقم:</span>
+                            <select onchange="setGradeExactPosition(${idx}, this.value)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-black text-theme">
+                              ${appState.grades.map((_, optIdx) => `<option value="${optIdx}" ${optIdx === idx ? 'selected' : ''}>${optIdx + 1}</option>`).join('')}
+                            </select>
+                          </div>
+
+                          <button type="button" ${isLast ? 'disabled' : ''} onclick="moveGradeOrder(${idx}, 1)" title="تأخير للخلف" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-extrabold disabled:opacity-40 hover:border-theme transition flex items-center gap-1">
+                            <span>تأخير</span><i class="fa-solid fa-arrow-left text-theme"></i>
+                          </button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                          <button type="button" onclick="openEditGradeModal('${escapeHtml(g.id)}')" class="flex-1 btn-primary py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i><span>تعديل الاسم والصورة</span>
+                          </button>
+                          <button type="button" onclick="adminDeleteGrade('${escapeHtml(g.id)}')" title="حذف المرحلة" class="px-3 py-2.5 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white transition text-xs font-extrabold">
+                            <i class="fa-solid fa-trash"></i>
+                          </button>
+                        </div>
                       </div>
                     </div>`;
                 }).join('')}
@@ -3286,63 +3469,166 @@
                   <form onsubmit="processCenterAttendanceScan(event)" class="space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input id="scanStudentCodeInput" type="text" required autofocus placeholder="كود الطالب (HOOT-1001)" class="px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900 border-2 border-theme font-mono text-sm font-black uppercase" />
-                      <select id="scanGroupSelect" class="px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.groups.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</select>
+                      <select id="scanGroupSelect" class="px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                        ${appState.groups.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)} (${escapeHtml(getGradeLabel(g.gradeId))})</option>`).join('') || '<option value="general">مجموعة السنتر العامة</option>'}
+                      </select>
                     </div>
-                    <select id="scanUnlockCourseSelect" class="w-full px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.courses.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`).join('')}</select>
-                    <button type="submit" class="btn-primary w-full py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold">تسجيل حضور السنتر + فتح الحصة فوراً</button>
+                    <select id="scanUnlockCourseSelect" class="w-full px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                      <option value="">-- اختر الحصة/الكورس الذي يُفتح للطالب تلقائياً عند الحضور --</option>
+                      ${appState.courses.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)} (${escapeHtml(getGradeLabel(c.gradeId))})</option>`).join('')}
+                    </select>
+                    <button type="submit" class="btn-primary w-full py-3.5 rounded-2xl text-sm font-black">تأكيد الحضور وفتح الحصة</button>
                   </form>
                 </div>
                 <div class="lg:col-span-5 liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
                   <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-base font-black">طباعة كارت الطالب</h3>
-                    <select onchange="window._setCardStudent(this.value)" class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold max-w-[170px]">${appState.students.map(st => `<option value="${escapeHtml(st.id)}" ${cardStudent && st.id === cardStudent.id ? 'selected' : ''}>${escapeHtml(st.name)}</option>`).join('')}</select>
+                    <h3 class="text-sm font-black">معاينة وطباعة كارت الطالب</h3>
+                    <select onchange="selectedCardStudentId=this.value; renderAdminSection('center_attendance')" class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold max-w-[160px]">
+                      ${appState.students.map(st => `<option value="${escapeHtml(st.id)}" ${cardStudent && cardStudent.id === st.id ? 'selected' : ''}>${escapeHtml(st.name)}</option>`).join('')}
+                    </select>
                   </div>
                   ${cardStudent ? `
-                    <div id="printableStudentCardArea" class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white border-2 border-sky-400/50 space-y-2">
-                      <div class="text-sm font-black text-sky-400">${escapeHtml(appState.settings.platformName)} — ${escapeHtml(appState.settings.supervisor)}</div>
-                      <div class="flex items-center justify-between gap-3 pt-1">
-                        <div class="space-y-1 text-xs">
-                          <div class="font-black text-base">${escapeHtml(cardStudent.name)}</div>
-                          <div>الصف: <strong>${escapeHtml(getGradeLabel(cardStudent.grade))}</strong></div>
-                          <div>الكود: <span class="font-mono font-black text-sky-300">${escapeHtml(cardStudent.studentCode)}</span></div>
-                        </div>
-                        <div>${generateMiniQrSvg(cardStudent.studentCode)}</div>
+                    <div id="printableStudentCardArea" class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white shadow-2xl border border-sky-400/30 flex items-center justify-between gap-4">
+                      <div class="space-y-1.5">
+                        <div class="text-[11px] font-black text-sky-400">${escapeHtml(appState.settings.platformName)} • ${escapeHtml(appState.settings.supervisor)}</div>
+                        <div class="text-lg font-black">${escapeHtml(cardStudent.name)}</div>
+                        <div class="text-xs text-slate-300">${escapeHtml(getGradeLabel(cardStudent.grade))}</div>
+                        <div class="pt-1"><span class="px-3 py-1 rounded-xl bg-sky-500/20 border border-sky-400/40 font-mono text-sm font-black text-sky-300">${escapeHtml(cardStudent.studentCode)}</span></div>
                       </div>
+                      <div class="text-center shrink-0">${generateMiniQrSvg(cardStudent.studentCode)}</div>
                     </div>
-                    <button type="button" onclick="printStudentCardOnly()" class="btn-primary w-full py-3 rounded-2xl text-xs font-extrabold"><i class="fa-solid fa-print ml-1"></i> طباعة الكارت</button>` : ''}
+                    <button type="button" onclick="printSingleStudentCard()" class="btn-primary w-full py-2.5 rounded-2xl text-xs font-extrabold">طباعة الكارت / حفظ PDF</button>` : ''}
                 </div>
+              </div>
+              <div class="liquid-glass rounded-3xl p-5 space-y-2 max-h-60 overflow-y-auto">
+                ${(appState.attendance || []).slice().reverse().map(a => `<div class="p-3 rounded-2xl bg-white/60 dark:bg-slate-900/60 flex items-center justify-between text-xs"><div><strong>${escapeHtml(a.studentName)}</strong> (${escapeHtml(a.studentCode)}) • <span class="text-theme">${escapeHtml(a.groupName)}</span></div><span class="font-extrabold text-emerald-500">${escapeHtml(a.unlockedCourseTitle)} • ${escapeHtml(a.date)}</span></div>`).join('') || '<p class="text-xs text-slate-500">لا يوجد سجل حضور بعد.</p>'}
               </div>
             </div>`;
         }
         else if (id === 'payments') {
-          const s = appState.settings;
+          const list = (appState.paymentRequests || []).slice().reverse();
+          main.innerHTML = `
+            <div class="space-y-4">
+              ${list.map(req => `
+                <div class="liquid-glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                      <span class="px-3 py-1 rounded-full bg-theme-soft text-theme text-xs font-black">${escapeHtml(req.method)}</span>
+                      <strong class="text-sm">${escapeHtml(req.studentName)} (${escapeHtml(req.studentCode)})</strong>
+                    </div>
+                    <div class="text-xs text-slate-600 dark:text-slate-300">المبلغ: <strong>${req.amount} ج.م</strong> • المطلوب: <strong>${escapeHtml(req.targetTitle)}</strong> • المحول منه: <strong>${escapeHtml(req.senderInfo)}</strong></div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${req.status === 'pending'
+                      ? `<button type="button" onclick="approvePaymentRequest('${escapeHtml(req.id)}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">تأكيد</button>
+                         <button type="button" onclick="rejectPaymentRequest('${escapeHtml(req.id)}')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">رفض</button>`
+                      : `<span class="px-3 py-1.5 rounded-xl text-xs font-black ${req.status === 'approved' ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-500'}">${req.status === 'approved' ? 'تم التأكيد' : 'مرفوض'}</span>`}
+                  </div>
+                </div>`).join('') || `<div class="liquid-glass rounded-3xl p-8 text-center text-sm font-bold text-slate-500">لا توجد طلبات دفع حتى الآن.</div>`}
+            </div>`;
+        }
+        else if (id === 'courses') {
+          newCourseCoverBase64 = '';
           main.innerHTML = `
             <div class="space-y-6">
-              <form onsubmit="savePaymentGatewaySettings(event)" class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                <h3 class="text-base font-black text-theme">أرقام استقبال المدفوعات</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <input id="cfgVodafoneNum" type="text" required value="${escapeHtml(s.vodafoneCashNumber)}" placeholder="فودافون كاش" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-black" />
-                  <input id="cfgInstapayAddr" type="text" required value="${escapeHtml(s.instapayAddress)}" placeholder="عنوان إنستا باي" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-black" />
-                  <input id="cfgInstapayPhone" type="text" required value="${escapeHtml(s.instapayPhone)}" placeholder="رقم إنستا باي" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-black" />
-                </div>
-                <button type="submit" class="btn-primary px-6 py-2.5 rounded-2xl text-xs font-extrabold">حفظ</button>
-              </form>
-              <div class="liquid-glass rounded-3xl p-5 sm:p-6 overflow-x-auto">
-                <h3 class="text-base font-black mb-4">طلبات الدفع الواردة (${appState.paymentRequests.length})</h3>
-                <table class="w-full text-right text-xs">
-                  <thead><tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500"><th class="py-2 px-2">الطالب</th><th class="py-2 px-2">الوسيلة</th><th class="py-2 px-2">المحوّل</th><th class="py-2 px-2">المبلغ</th><th class="py-2 px-2">الإجراء</th></tr></thead>
-                  <tbody>
-                    ${appState.paymentRequests.map(req => `
-                      <tr class="border-b border-slate-200/40 dark:border-slate-800/40">
-                        <td class="py-3 px-2 font-black">${escapeHtml(req.studentName)} (${escapeHtml(req.studentCode)})</td>
-                        <td class="py-3 px-2">${escapeHtml(req.method)}</td>
-                        <td class="py-3 px-2 font-mono">${escapeHtml(req.senderInfo)}</td>
-                        <td class="py-3 px-2 font-black text-emerald-500">${Number(req.amount)} ج.م</td>
-                        <td class="py-3 px-2">${req.status === 'pending' ? `<button type="button" onclick="confirmStudentPayment('${escapeHtml(req.id)}', true)" class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-extrabold">تأكيد</button> <button type="button" onclick="confirmStudentPayment('${escapeHtml(req.id)}', false)" class="px-2.5 py-1 rounded-xl bg-rose-500/15 text-rose-500 font-extrabold">رفض</button>` : escapeHtml(req.status)}</td>
-                      </tr>`).join('')}
-                  </tbody>
-                </table>
+              <div class="liquid-glass rounded-3xl p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-black mb-4">إضافة كورس جديد (بصورة غلاف مربعة 1080×1080)</h3>
+                <form onsubmit="adminAddCourse(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <input id="newCourseTitle" type="text" required placeholder="عنوان الكورس *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <select id="newCourseGrade" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.grades.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</select>
+                  <input id="newCoursePrice" type="number" min="0" required placeholder="السعر بالجنيه (0 = مجاني) *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <input id="newCoursePdf" type="url" placeholder="رابط الملزمة PDF (اختياري)" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+
+                  <div class="sm:col-span-2 p-3.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-dashed border-theme/60 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <img id="newCourseCoverPreview" src="${createDefaultCourseCover('غلاف الكورس', '1080 × 1080')}" class="w-16 h-16 rounded-2xl object-cover border border-theme/40 shadow-sm shrink-0" />
+                      <div>
+                        <div class="text-xs font-black text-theme"><i class="fa-solid fa-image ml-1"></i> صورة غلاف الكورس المربعة (1080 × 1080)</div>
+                        <div class="text-[11px] text-slate-500 font-bold mt-0.5">يتم قص الصورة وتنسيقها تلقائياً بمقاس 1080×1080 بجودة عالية</div>
+                      </div>
+                    </div>
+                    <label class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">
+                      <i class="fa-solid fa-upload ml-1"></i> رفع صورة الغلاف
+                      <input type="file" accept="image/*" onchange="handleNewCourseCoverUpload(event)" class="hidden" />
+                    </label>
+                  </div>
+
+                  <textarea id="newCourseDesc" rows="2" required placeholder="وصف الكورس ومحتوياته *" class="sm:col-span-2 px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"></textarea>
+                  <button type="submit" class="sm:col-span-2 btn-primary py-3 rounded-2xl text-xs sm:text-sm font-extrabold">حفظ ونشر الكورس بالمنصة</button>
+                </form>
               </div>
+
+              ${appState.courses.map((c, idx) => {
+                const cCover = sanitizeUrl(c.coverImage) !== '#' ? sanitizeUrl(c.coverImage) : createDefaultCourseCover(c.title, getGradeLabel(c.gradeId));
+                return `
+                <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 dark:border-slate-800 pb-3.5">
+                    <div class="flex items-center gap-3">
+                      <img src="${cCover}" alt="${escapeHtml(c.title)}" class="w-16 h-16 rounded-2xl object-cover border border-theme/30 shadow shrink-0" />
+                      <div>
+                        <h4 class="text-sm sm:text-base font-black">${escapeHtml(c.title)} <span class="text-xs text-theme">(${Number(c.price)} ج.م)</span></h4>
+                        <div class="text-[11px] text-slate-500 font-bold mt-0.5">${escapeHtml(getGradeLabel(c.gradeId))} • ${(c.lessons || []).length} محاضرات • ${(c.exams || []).length} امتحانات</div>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button type="button" onclick="openEditCourseModal(${idx})" class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i><span>تعديل الكورس</span>
+                      </button>
+                      <button type="button" onclick="adminDeleteCourse(${idx})" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white transition text-xs font-extrabold">حذف الكورس</button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="text-xs font-black text-theme"><i class="fa-solid fa-video ml-1"></i> المحاضرات داخل الكورس:</div>
+                    ${(c.lessons || []).map((l, lIdx) => `
+                      <div class="p-2.5 sm:p-3 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                          <span class="w-6 h-6 rounded-lg bg-theme-soft text-theme font-black flex items-center justify-center text-[11px]">${lIdx + 1}</span>
+                          <span class="font-extrabold">${escapeHtml(l.title)}</span>
+                          ${l.isFree ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[10px] font-black">مجانية</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          <button type="button" onclick="openEditLessonModal(${idx}, ${lIdx})" class="px-3 py-1 rounded-xl bg-sky-500/15 text-sky-600 hover:bg-sky-500 hover:text-white transition text-[11px] font-extrabold">
+                            <i class="fa-solid fa-pen ml-1"></i>تعديل الحصة
+                          </button>
+                          <button type="button" onclick="adminDeleteLesson(${idx}, ${lIdx})" class="px-2.5 py-1 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white transition text-[11px] font-extrabold">
+                            <i class="fa-solid fa-trash"></i>
+                          </button>
+                        </div>
+                      </div>
+                    `).join('') || '<p class="text-xs text-slate-400 font-bold">لا توجد محاضرات مضافة لهذا الكورس بعد.</p>'}
+                  </div>
+
+                  <form onsubmit="adminAddLesson(event, ${idx})" class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/50 dark:border-slate-800">
+                    <input name="lessonTitle" type="text" required placeholder="عنوان المحاضرة الجديدة" class="px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                    <input name="lessonUrl" type="url" required placeholder="رابط يوتيوب أو جوجل درايف" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                    <div class="flex items-center gap-2"><label class="text-[11px] font-bold flex items-center gap-1"><input type="checkbox" name="lessonFree" /> مجانية</label><button type="submit" class="flex-1 btn-primary py-2 rounded-xl text-xs font-extrabold">+ محاضرة</button></div>
+                  </form>
+
+                  <form onsubmit="adminAddCourseExam(event, ${idx})" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200/50 dark:border-slate-800">
+                    <input name="examTitle" type="text" required placeholder="عنوان الامتحان" class="px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                    <select name="examTiming" class="px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="before">امتحان قبلي</option><option value="after">امتحان بعدي</option></select>
+                    <div class="flex items-center gap-2"><label class="text-[11px] font-bold flex items-center gap-1"><input type="checkbox" name="examMandatory" checked /> إلزامي</label><button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-amber-500 text-white text-xs font-extrabold">+ امتحان</button></div>
+                  </form>
+
+                  ${(c.exams || []).map((ex, exIdx) => `
+                    <div class="p-3 rounded-2xl bg-amber-500/10 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <div class="text-xs font-black">${escapeHtml(ex.title)} (${(ex.questions || []).length} أسئلة)</div>
+                        <button type="button" onclick="adminDeleteExam(${idx}, ${exIdx})" class="text-[11px] text-rose-500 font-extrabold">حذف الامتحان</button>
+                      </div>
+                      <form onsubmit="adminAddExamQuestion(event, ${idx}, ${exIdx})" class="grid grid-cols-2 sm:grid-cols-6 gap-1.5">
+                        <input name="qText" type="text" required placeholder="نص السؤال *" class="col-span-2 sm:col-span-6 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold" />
+                        <input name="opt0" type="text" required placeholder="أ" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-xs" />
+                        <input name="opt1" type="text" required placeholder="ب" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-xs" />
+                        <input name="opt2" type="text" required placeholder="ج" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-xs" />
+                        <input name="opt3" type="text" required placeholder="د" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-xs" />
+                        <select name="correctIdx" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select>
+                        <button type="submit" class="btn-primary py-1.5 rounded-xl text-xs font-extrabold">+ سؤال</button>
+                      </form>
+                    </div>`).join('')}
+                </div>`;
+              }).join('')}
             </div>`;
         }
         else if (id === 'users') {
@@ -3350,26 +3636,28 @@
             <div class="space-y-4">
               <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-base font-black"><i class="fa-solid fa-magnifying-glass text-theme ml-1.5"></i> البحث السريع والتعديل الكامل وتقارير الطلاب</h3>
+                  <div>
+                    <h3 class="text-sm sm:text-base font-black"><i class="fa-solid fa-magnifying-glass text-theme ml-1"></i> البحث السريع وإدارة وتقارير الطلاب</h3>
+                    <div id="filteredStudentsCounter" class="text-xs font-bold text-slate-500 mt-0.5"></div>
+                  </div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span id="filteredStudentsCounter" class="px-3 py-1 rounded-full bg-theme-soft text-theme text-xs font-black">عرض ${getFilteredStudentsList().length} من إجمالي ${appState.students.length} طالب</span>
-                    <button type="button" onclick="exportAllStudentsExcel()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
-                      <i class="fa-solid fa-file-excel"></i><span>تصدير كشف الكل Excel</span>
+                    <button type="button" onclick="exportAllStudentsExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                      <i class="fa-solid fa-file-excel"></i><span>تصدير كشف كل الطلاب Excel</span>
                     </button>
+                    ${(studentSearchQuery || studentGradeFilter !== 'all')
+                      ? `<button type="button" onclick="studentSearchQuery=''; studentGradeFilter='all'; renderAdminSection('users')" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">مسح الفلتر</button>`
+                      : ''}
                   </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                  <div class="sm:col-span-8 relative">
-                    <i class="fa-solid fa-search absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input id="adminStudentSearchInput" type="text" value="${escapeHtml(studentSearchQuery)}" oninput="handleStudentSearchInput(this.value)" placeholder="ابحث برقم تليفون الطالب، رقم ولي الأمر، كود الطالب (HOOT-1001)، أو الاسم..." class="w-full pr-10 pl-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900 border-2 border-theme/50 focus:border-theme outline-none text-xs sm:text-sm font-bold" />
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="sm:col-span-2 relative">
+                    <input type="text" value="${escapeHtml(studentSearchQuery)}" oninput="handleStudentSearchInput(this.value)" placeholder="ابحث برقم تليفون الطالب أو ولي الأمر أو اسم الطالب أو الكود (HOOT-1001)..." class="w-full px-4 py-3 pr-10 rounded-2xl bg-white/90 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold" />
+                    <i class="fa-solid fa-phone-volume text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
                   </div>
-                  <div class="sm:col-span-4 flex items-center gap-2">
-                    <select onchange="handleStudentGradeFilter(this.value)" class="flex-1 px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-extrabold">
-                      <option value="all" ${studentGradeFilter === 'all' ? 'selected' : ''}>كل الصفوف والمراحل</option>
-                      ${appState.grades.map(g => `<option value="${escapeHtml(g.id)}" ${studentGradeFilter === g.id ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}
-                    </select>
-                    ${studentSearchQuery ? `<button type="button" onclick="studentSearchQuery=''; document.getElementById('adminStudentSearchInput').value=''; handleStudentSearchInput('');" class="px-3.5 py-3 rounded-2xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">مسح</button>` : ''}
-                  </div>
+                  <select onchange="handleStudentGradeFilter(this.value)" class="px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                    <option value="all" ${studentGradeFilter === 'all' ? 'selected' : ''}>جميع الصفوف والمراحل (${appState.students.length})</option>
+                    ${appState.grades.map(g => `<option value="${escapeHtml(g.id)}" ${studentGradeFilter === g.id ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}
+                  </select>
                 </div>
               </div>
 
@@ -3378,161 +3666,113 @@
               </div>
             </div>`;
         }
-        else if (id === 'courses') {
-          main.innerHTML = `
-            <div class="space-y-6">
-              <div class="liquid-glass rounded-3xl p-5 sm:p-6">
-                <h3 class="text-base font-black mb-3">إضافة كورس / حصة جديدة</h3>
-                <form onsubmit="adminAddCourse(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <input id="newCourseTitle" type="text" required placeholder="عنوان الكورس *" class="sm:col-span-2 px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                  <select id="newCourseGrade" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.grades.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</select>
-                  <input id="newCoursePrice" type="number" min="0" required placeholder="السعر بالجنيه *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                  <input id="newCoursePdf" type="url" placeholder="رابط الملزمة PDF (اختياري)" class="sm:col-span-2 px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-
-                  <div class="sm:col-span-3 p-3.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-dashed border-theme/60 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                      <img id="newCourseCoverPreview" src="${createDefaultCourseCover('غلاف الكورس', '1080 × 1080')}" class="w-16 h-16 rounded-2xl object-cover border border-theme/40 shadow-sm shrink-0" />
-                      <div>
-                        <div class="text-xs font-black text-theme"><i class="fa-solid fa-image ml-1"></i> صورة غلاف الكورس المربعة (1080 × 1080)</div>
-                        <div class="text-[11px] text-slate-500 font-bold mt-0.5">يتم قص وضبط الصورة تلقائياً بمقاس 1080×1080 بجودة عالية</div>
-                      </div>
-                    </div>
-                    <label class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">
-                      <i class="fa-solid fa-upload ml-1"></i> اختيار صورة الغلاف
-                      <input type="file" accept="image/*" onchange="handleNewCourseCoverUpload(event)" class="hidden" />
-                    </label>
-                  </div>
-
-                  <textarea id="newCourseDesc" rows="2" required placeholder="وصف الكورس..." class="sm:col-span-3 px-4 py-2 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"></textarea>
-                  <button type="submit" class="sm:col-span-3 btn-primary py-3 rounded-2xl text-xs font-extrabold">حفظ ونشر الكورس بالمنصة</button>
-                </form>
-              </div>
-              ${appState.courses.map(c => {
-                const cCover = sanitizeUrl(c.coverImage) !== '#' ? sanitizeUrl(c.coverImage) : createDefaultCourseCover(c.title, getGradeLabel(c.gradeId));
-                return `
-                <div class="liquid-glass rounded-3xl p-5 space-y-4">
-                  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 dark:border-slate-800 pb-3">
-                    <div class="flex items-center gap-3">
-                      <img src="${cCover}" class="w-14 h-14 rounded-2xl object-cover border border-theme/30 shadow shrink-0" />
-                      <div>
-                        <h4 class="text-base font-black">${escapeHtml(c.title)} <span class="text-xs text-theme">(${Number(c.price)} ج.م)</span></h4>
-                        <div class="text-[11px] font-bold text-slate-500 mt-0.5">${escapeHtml(getGradeLabel(c.gradeId))} • ${(c.lessons || []).length} محاضرات</div>
-                      </div>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <button type="button" onclick="openEditCourseModal('${escapeHtml(c.id)}')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-                        <i class="fa-solid fa-pen-to-square"></i><span>تعديل الكورس والغلاف</span>
-                      </button>
-                      <button type="button" onclick="adminDeleteCourse('${escapeHtml(c.id)}')" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">حذف الكورس</button>
-                    </div>
-                  </div>
-
-                  <div class="space-y-2">
-                    <div class="text-xs font-black text-theme">المحاضرات المرفوعة (${(c.lessons || []).length}):</div>
-                    ${(c.lessons || []).length ? (c.lessons || []).map((l, lIdx) => `
-                      <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800 text-xs">
-                        <div class="flex items-center gap-2 font-extrabold">
-                          <span class="px-2 py-0.5 rounded-lg bg-theme-soft text-theme font-mono">#${lIdx + 1}</span>
-                          <span>${escapeHtml(l.title)}</span>
-                          ${l.isFree ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[10px]">مجانية</span>' : ''}
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                          <button type="button" onclick="openEditLessonModal('${escapeHtml(c.id)}', '${escapeHtml(l.id)}')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-600 hover:bg-sky-600 hover:text-white transition font-extrabold"><i class="fa-solid fa-pen ml-1"></i> تعديل</button>
-                          <button type="button" onclick="adminDeleteLesson('${escapeHtml(c.id)}', '${escapeHtml(l.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-600 hover:text-white transition font-extrabold"><i class="fa-solid fa-trash ml-1"></i> حذف</button>
-                        </div>
-                      </div>
-                    `).join('') : '<p class="text-xs text-slate-500">لا توجد محاضرات مضافة لهذا الكورس بعد.</p>'}
-                  </div>
-
-                  <form onsubmit="adminAddLesson(event, '${escapeHtml(c.id)}')" class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/50 dark:border-slate-800">
-                    <input name="lessonTitle" type="text" required placeholder="عنوان المحاضرة الجديدة" class="px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                    <input name="lessonUrl" type="url" required placeholder="رابط الفيديو (سيتم تشفيره)" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                    <button type="submit" class="btn-primary py-2 rounded-xl text-xs font-extrabold">+ إضافة محاضرة</button>
-                  </form>
-                </div>`;
-              }).join('')}
-            </div>`;
-        }
         else if (id === 'teachers') {
           main.innerHTML = `
             <div class="space-y-6">
-              <form onsubmit="adminAddTeacher(event)" class="liquid-glass rounded-3xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input id="newTeacherName" type="text" required placeholder="اسم المعلم *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="newTeacherRole" type="text" required placeholder="الصفة الوظيفية *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="newTeacherPhone" type="tel" placeholder="رقم الواتساب" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <label class="px-4 py-2.5 rounded-2xl liquid-glass text-xs font-extrabold cursor-pointer text-center">رفع صورة المعلم <input type="file" accept="image/*" onchange="handleNewTeacherPhoto(event)" class="hidden" /></label>
-                <textarea id="newTeacherBio" rows="2" placeholder="نبذة مختصرة..." class="sm:col-span-2 px-4 py-2 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"></textarea>
-                <button type="submit" class="sm:col-span-2 btn-primary py-3 rounded-2xl text-xs font-extrabold">إضافة المعلم</button>
-              </form>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                ${appState.teachers.map((t, idx) => `<div class="liquid-glass rounded-3xl p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><img src="${sanitizeUrl(t.photo)}" class="w-12 h-12 rounded-2xl object-cover" /><div><div class="text-sm font-black">${escapeHtml(t.name)}</div><div class="text-[11px] text-theme">${escapeHtml(t.role)}</div></div></div>${idx > 0 ? `<button type="button" onclick="adminDeleteTeacher('${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">حذف</button>` : ''}</div>`).join('')}
+              <div class="liquid-glass rounded-3xl p-5 sm:p-6">
+                <h3 class="text-base font-black mb-4">إضافة معلم جديد</h3>
+                <form onsubmit="adminAddTeacher(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <input id="newTeacherName" type="text" required placeholder="اسم المعلم *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <input id="newTeacherRole" type="text" required placeholder="الصفة / التخصص *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <input id="newTeacherPhone" type="tel" placeholder="رقم الواتساب" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <input id="newTeacherPhotoFile" type="file" accept="image/*" onchange="handleNewTeacherPhoto(event)" class="px-4 py-2 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <textarea id="newTeacherBio" rows="2" placeholder="نبذة عن المعلم..." class="sm:col-span-2 px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"></textarea>
+                  <button type="submit" class="sm:col-span-2 btn-primary py-3 rounded-2xl text-xs font-extrabold">إضافة المعلم</button>
+                </form>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                ${appState.teachers.map((t, idx) => `<div class="liquid-glass rounded-3xl p-4 text-center space-y-2"><img src="${sanitizeUrl(t.photo)}" class="w-20 h-20 rounded-2xl object-cover mx-auto" /><h4 class="font-black text-sm">${escapeHtml(t.name)}</h4><p class="text-[11px] text-theme font-bold">${escapeHtml(t.role)}</p><button type="button" onclick="adminDeleteTeacher(${idx})" class="w-full py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">حذف</button></div>`).join('')}
               </div>
             </div>`;
         }
         else if (id === 'codes') {
           main.innerHTML = `
             <div class="space-y-6">
-              <form onsubmit="adminGenerateCodes(event)" class="liquid-glass rounded-3xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <select id="codeTypeSelect" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="course">تفعيل كورس</option><option value="wallet">شحن محفظة</option></select>
-                <select id="codeCourseSelect" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="all">جميع الكورسات</option>${appState.courses.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`).join('')}</select>
-                <input id="codeWalletAmountInput" type="number" min="10" value="100" placeholder="القيمة بالجنيه" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="codeCountInput" type="number" min="1" max="50" value="5" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <button type="submit" class="sm:col-span-4 btn-primary py-3 rounded-2xl text-xs font-extrabold">توليد الأكواد الآن</button>
-              </form>
-              <div class="liquid-glass rounded-3xl p-5 overflow-x-auto">
-                <table class="w-full text-right text-xs">
-                  <thead><tr class="border-b border-slate-200 dark:border-slate-800"><th class="py-2">الكود</th><th class="py-2">النوع</th><th class="py-2">الحالة</th></tr></thead>
-                  <tbody>${appState.codes.map(cd => `<tr><td class="py-2 font-mono font-black text-theme">${escapeHtml(cd.code)}</td><td class="py-2">${cd.type === 'wallet' ? `محفظة (${cd.walletAmount} ج.م)` : 'كورس'}</td><td class="py-2">${cd.usedBy ? `مستخدم (${escapeHtml(cd.usedBy)})` : 'متاح'}</td></tr>`).join('')}</tbody>
-                </table>
+              <div class="liquid-glass rounded-3xl p-5 sm:p-6">
+                <form onsubmit="adminGenerateCodes(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                  <select id="codeGenType" onchange="document.getElementById('codeCourseWrap').classList.toggle('hidden', this.value!=='course'); document.getElementById('codeWalletWrap').classList.toggle('hidden', this.value!=='wallet');" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="course">كود تفعيل كورس</option><option value="wallet">كود شحن محفظة</option></select>
+                  <div id="codeCourseWrap"><select id="codeCourseId" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="all">جميع الكورسات</option>${appState.courses.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`).join('')}</select></div>
+                  <div id="codeWalletWrap" class="hidden"><input id="codeWalletAmount" type="number" min="10" value="100" placeholder="القيمة بالجنيه" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-black" /></div>
+                  <input id="codeCountInput" type="number" min="1" max="50" value="5" placeholder="العدد" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-black" />
+                  <button type="submit" class="btn-primary py-2.5 rounded-2xl text-xs font-extrabold">توليد الأكواد</button>
+                </form>
+              </div>
+              <div class="liquid-glass rounded-3xl p-5 space-y-2 max-h-96 overflow-y-auto">
+                ${appState.codes.slice().reverse().map(c => `<div class="p-3 rounded-2xl bg-white/60 dark:bg-slate-900/60 flex items-center justify-between text-xs"><span class="font-mono font-black text-theme">${escapeHtml(c.code)}</span><span>${c.type === 'wallet' ? 'محفظة ' + c.walletAmount + ' ج.م' : 'كورس'}</span><span class="${c.usedBy ? 'text-rose-500' : 'text-emerald-500'} font-extrabold">${c.usedBy || 'متاح'}</span></div>`).join('')}
               </div>
             </div>`;
         }
         else if (id === 'groups') {
           main.innerHTML = `
             <div class="space-y-6">
-              <form onsubmit="adminAddGroup(event)" class="liquid-glass rounded-3xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input id="newGroupName" type="text" required placeholder="اسم المجموعة *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <select id="newGroupGrade" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.grades.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</select>
-                <input id="newGroupSchedule" type="text" required placeholder="المواعيد *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <button type="submit" class="sm:col-span-3 btn-primary py-3 rounded-2xl text-xs font-extrabold">إضافة المجموعة</button>
-              </form>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${appState.groups.map(gr => `<div class="liquid-glass rounded-3xl p-4 flex justify-between items-center"><div><div class="text-sm font-black">${escapeHtml(gr.name)}</div><div class="text-xs text-slate-500">${escapeHtml(gr.schedule)}</div></div><button type="button" onclick="adminDeleteGroup('${escapeHtml(gr.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">حذف</button></div>`).join('')}</div>
+              <div class="liquid-glass rounded-3xl p-5">
+                <form onsubmit="adminAddGroup(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input id="newGroupName" type="text" required placeholder="اسم المجموعة *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <select id="newGroupGrade" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.grades.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</select>
+                  <button type="submit" class="btn-primary py-2.5 rounded-2xl text-xs font-extrabold">إضافة مجموعة</button>
+                </form>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${appState.groups.map((g, idx) => `<div class="liquid-glass rounded-3xl p-4 flex items-center justify-between"><div><h4 class="font-black text-sm">${escapeHtml(g.name)}</h4><div class="text-xs text-theme">${escapeHtml(getGradeLabel(g.gradeId))}</div></div><button type="button" onclick="adminDeleteGroup(${idx})" class="text-rose-500 text-xs font-extrabold">حذف</button></div>`).join('')}
+              </div>
             </div>`;
         }
         else if (id === 'appearance') {
-          const s = appState.settings;
           main.innerHTML = `
-            <div class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-6">
-              <div>
-                <h3 class="text-base font-black mb-3">اختر هوية الألوان</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  ${THEME_PRESETS.map(p => `<button type="button" onclick="selectPresetTheme('${p.id}')" class="p-3 rounded-2xl liquid-glass flex items-center gap-2 text-xs font-extrabold ${s.themeId === p.id ? 'ring-2 ring-sky-500' : ''}"><span class="w-6 h-6 rounded-full" style="background:${p.primary}"></span><span>${p.name}</span></button>`).join('')}
+            <div class="space-y-6">
+              <div class="liquid-glass rounded-3xl p-5 sm:p-6">
+                <h3 class="text-base font-black mb-4">الألوان والثيمات</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                  ${THEME_PRESETS.map(p => `<button type="button" onclick="selectPresetTheme('${p.id}')" class="p-3 rounded-2xl border-2 text-center ${appState.settings.themeId === p.id ? 'border-theme bg-theme-soft' : 'border-slate-200 dark:border-slate-800'}"><span class="w-8 h-8 rounded-full block mx-auto mb-1" style="background:${p.primary}"></span><span class="text-xs font-extrabold">${p.name}</span></button>`).join('')}
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-4">
-                <img src="${sanitizeUrl(s.teacherImage)}" class="w-24 h-24 rounded-3xl object-cover border-2 border-theme" />
-                <label class="btn-primary px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer">رفع صورة المعلم الرئيسية <input type="file" accept="image/*" onchange="handleTeacherImageUpload(event)" class="hidden" /></label>
+              <div class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
+                <h3 class="text-base font-black">صورة مستر أمير أحمد</h3>
+                <input type="file" accept="image/*" onchange="handleTeacherPhotoUpload(event)" class="text-xs" />
               </div>
             </div>`;
         }
         else if (id === 'settings') {
           const s = appState.settings;
           main.innerHTML = `
-            <form onsubmit="saveGeneralSettings(event)" class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
-              <h3 class="text-base font-black text-theme">إعدادات المنصة العامة</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input id="setPlatformName" type="text" required value="${escapeHtml(s.platformName)}" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="setSupervisor" type="text" required value="${escapeHtml(s.supervisor)}" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="setSubtitle" type="text" required value="${escapeHtml(s.subtitle)}" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="setWhatsapp" type="text" required value="${escapeHtml(s.whatsapp)}" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="setAnnouncement" type="text" required value="${escapeHtml(s.announcement)}" class="sm:col-span-2 px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-              </div>
-              <button type="submit" class="btn-primary px-6 py-3 rounded-2xl text-xs font-extrabold">حفظ الإعدادات</button>
-            </form>`;
+            <div class="liquid-glass rounded-3xl p-5 sm:p-6">
+              <form onsubmit="saveGeneralSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input id="setPlatformName" type="text" value="${escapeHtml(s.platformName)}" placeholder="اسم المنصة" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setSupervisor" type="text" value="${escapeHtml(s.supervisor)}" placeholder="اسم المشرف" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setWhatsapp" type="text" value="${escapeHtml(s.whatsapp)}" placeholder="رقم واتساب" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setVodafoneCash" type="text" value="${escapeHtml(s.vodafoneCashNumber)}" placeholder="فودافون كاش" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setInstapayAddr" type="text" value="${escapeHtml(s.instapayAddress)}" placeholder="عنوان إنستا باي" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setAnnouncement" type="text" value="${escapeHtml(s.announcement)}" placeholder="شريط التنبيه" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <button type="submit" class="sm:col-span-2 btn-primary py-3 rounded-2xl text-xs font-extrabold">حفظ الإعدادات</button>
+              </form>
+            </div>`;
         }
       }
 
-      // 16. Admin Operations (Grades, Courses, Lessons & Students)
+      // 16. Admin CRUD Actions (Grades, Reordering, Courses, Lessons & Students)
+      window.moveGradeOrder = async function (idx, direction) {
+        const targetIdx = idx + direction;
+        if (targetIdx < 0 || targetIdx >= appState.grades.length) return;
+        const temp = appState.grades[idx];
+        appState.grades[idx] = appState.grades[targetIdx];
+        appState.grades[targetIdx] = temp;
+        await savePublicNode();
+        renderPublicSections();
+        renderAdminSection('grades');
+        showToast('تم تحديث ترتيب الصفوف الدراسية وحفظه بنجاح!', 'success');
+      };
+
+      window.setGradeExactPosition = async function (fromIdx, toIdxRaw) {
+        const toIdx = Number(toIdxRaw);
+        if (isNaN(toIdx) || toIdx < 0 || toIdx >= appState.grades.length || fromIdx === toIdx) return;
+        const [movedGrade] = appState.grades.splice(fromIdx, 1);
+        appState.grades.splice(toIdx, 0, movedGrade);
+        await savePublicNode();
+        renderPublicSections();
+        renderAdminSection('grades');
+        showToast(`تم نقل «${movedGrade.name}» إلى الترتيب رقم ${toIdx + 1}`, 'success');
+      };
+
       window.handleNewGradeCoverUpload = function (e) {
         const file = e.target.files[0];
         if (!file) return;
@@ -3540,7 +3780,7 @@
           newGradeCoverBase64 = b64;
           const prev = document.getElementById('newGradeCoverPreview');
           if (prev) prev.src = b64;
-          showToast('تم ضبط صورة المرحلة بمقاس 1080×1080 بنجاح!', 'success');
+          showToast('تم تجهيز صورة المرحلة (1080×1080) بنجاح!', 'success');
         });
       };
 
@@ -3551,39 +3791,27 @@
           editGradeCoverBase64 = b64;
           const prev = document.getElementById('editGradeCoverPreview');
           if (prev) prev.src = b64;
-          showToast('تم تحديث صورة المرحلة بنجاح!', 'success');
+          showToast('تم تحديث صورة المرحلة (1080×1080)!', 'success');
         });
       };
 
       window.adminAddGrade = async function (e) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
         const name = document.getElementById('newGradeName').value.trim();
-        const desc = document.getElementById('newGradeDesc').value.trim();
-        if (!name) return;
-
-        const palette = [
-          ['#0284c7', '#1e3a8a', '🏛️'],
-          ['#059669', '#064e3b', '🕌'],
-          ['#7c3aed', '#4c1d95', '📜'],
-          ['#b45309', '#78350f', '👑'],
-          ['#db2777', '#831843', '🏅']
-        ];
-        const pick = palette[appState.grades.length % palette.length];
-        const img = newGradeCoverBase64 || createGradeSvgCover(name, desc, pick[0], pick[1], pick[2]);
+        const description = document.getElementById('newGradeDesc').value.trim();
+        const image = newGradeCoverBase64 || createGradeSvgCover(name, description);
 
         appState.grades.push({
           id: 'grade_' + Date.now(),
           name,
-          description: desc,
-          image: img
+          description,
+          image
         });
-
         newGradeCoverBase64 = '';
         await savePublicNode();
-        renderAdminSection('grades');
         renderPublicSections();
-        showToast(`تمت إضافة «${name}» إلى الصفوف والمراحل الدراسية!`, 'success');
+        renderAdminSection('grades');
+        showToast(`تمت إضافة «${name}» بنجاح!`, 'success');
       };
 
       window.openEditGradeModal = function (gradeId) {
@@ -3591,7 +3819,7 @@
         if (!g) return;
         editGradeCoverBase64 = '';
         const currentImg = sanitizeUrl(g.image) !== '#' ? sanitizeUrl(g.image) : createGradeSvgCover(g.name, g.description);
-        document.getElementById('adminEditModalTitle').textContent = `تعديل المرحلة الدراسية: ${g.name}`;
+        document.getElementById('adminEditModalTitle').textContent = `تعديل الصف الدراسي: ${g.name}`;
         document.getElementById('adminEditModalBody').innerHTML = `
           <form onsubmit="saveEditedGrade(event, '${escapeHtml(g.id)}')" class="space-y-4">
             <div>
@@ -3606,12 +3834,12 @@
               <div class="flex items-center gap-3">
                 <img id="editGradeCoverPreview" src="${currentImg}" class="w-20 h-20 rounded-2xl object-cover border border-theme/40 shadow" />
                 <div>
-                  <div class="text-xs font-black text-theme">صورة غلاف المرحلة (1080 × 1080)</div>
-                  <div class="text-[11px] text-slate-500 font-bold">ارفع صورة جديدة لتغيير الغلاف</div>
+                  <div class="text-xs font-black text-theme">تغيير صورة غلاف المرحلة (1080×1080)</div>
+                  <div class="text-[11px] text-slate-500 font-bold">اختر صورة جديدة أو اترك الحالية كما هي</div>
                 </div>
               </div>
               <label class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
-                <i class="fa-solid fa-image ml-1"></i> تغيير الصورة
+                <i class="fa-solid fa-image ml-1"></i> اختيار صورة جديدة
                 <input type="file" accept="image/*" onchange="handleEditGradeCoverUpload(event)" class="hidden" />
               </label>
             </div>
@@ -3629,29 +3857,27 @@
         if (!g) return;
         g.name = document.getElementById('editGradeName').value.trim();
         g.description = document.getElementById('editGradeDesc').value.trim();
-        if (editGradeCoverBase64) {
-          g.image = editGradeCoverBase64;
-          editGradeCoverBase64 = '';
-        }
+        if (editGradeCoverBase64) g.image = editGradeCoverBase64;
+        editGradeCoverBase64 = '';
         await savePublicNode();
         closeModal('adminEditModal');
-        renderAdminSection('grades');
         renderPublicSections();
-        showToast('تم تحديث بيانات المرحلة الدراسية بنجاح!', 'success');
+        renderAdminSection('grades');
+        showToast('تم حفظ تعديلات المرحلة الدراسية بنجاح!', 'success');
       };
 
       window.adminDeleteGrade = function (gradeId) {
         const g = appState.grades.find(item => item.id === gradeId);
         if (!g) return;
         if (appState.grades.length <= 1) {
-          showToast('يجب الإبقاء على مرحلة دراسية واحدة على الأقل بالمنصة', 'error');
+          showToast('يجب الإبقاء على صف دراسي واحد على الأقل في المنصة', 'error');
           return;
         }
-        showConfirmModal('حذف مرحلة دراسية', `هل أنت متأكد من حذف «${g.name}» نهائياً؟`, async () => {
+        showConfirmModal('حذف المرحلة الدراسية', `هل أنت متأكد من حذف «${g.name}»؟`, async () => {
           appState.grades = appState.grades.filter(item => item.id !== gradeId);
           await savePublicNode();
-          renderAdminSection('grades');
           renderPublicSections();
+          renderAdminSection('grades');
           showToast('تم حذف المرحلة الدراسية بنجاح', 'info');
         });
       };
@@ -3663,7 +3889,7 @@
           newCourseCoverBase64 = b64;
           const prev = document.getElementById('newCourseCoverPreview');
           if (prev) prev.src = b64;
-          showToast('تم ضبط صورة الغلاف بمقاس 1080×1080 بنجاح!', 'success');
+          showToast('تم تجهيز غلاف الكورس بمقاس 1080×1080 بنجاح!', 'success');
         });
       };
 
@@ -3674,34 +3900,34 @@
           editCourseCoverBase64 = b64;
           const prev = document.getElementById('editCourseCoverPreview');
           if (prev) prev.src = b64;
-          showToast('تم تحديث صورة غلاف الكورس بنجاح!', 'success');
+          showToast('تم تحديث صورة غلاف الكورس (1080×1080)!', 'success');
         });
       };
 
-      window.openEditCourseModal = function (courseId) {
-        const c = appState.courses.find(item => item.id === courseId);
+      window.openEditCourseModal = function (courseIdx) {
+        const c = appState.courses[courseIdx];
         if (!c) return;
         editCourseCoverBase64 = '';
         const currentCover = sanitizeUrl(c.coverImage) !== '#' ? sanitizeUrl(c.coverImage) : createDefaultCourseCover(c.title, getGradeLabel(c.gradeId));
-        document.getElementById('adminEditModalTitle').textContent = `تعديل الكورس: ${c.title}`;
+        document.getElementById('adminEditModalTitle').textContent = `تعديل بيانات الكورس: ${c.title}`;
         document.getElementById('adminEditModalBody').innerHTML = `
-          <form onsubmit="saveEditedCourse(event, '${escapeHtml(c.id)}')" class="space-y-4">
+          <form onsubmit="saveEditedCourse(event, ${courseIdx})" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="sm:col-span-2">
+              <div>
                 <label class="block text-xs font-extrabold mb-1">عنوان الكورس *</label>
                 <input id="editCourseTitle" type="text" required value="${escapeHtml(c.title)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
               </div>
               <div>
-                <label class="block text-xs font-extrabold mb-1">الصف الدراسي *</label>
+                <label class="block text-xs font-extrabold mb-1">الصف / المرحلة الدراسية *</label>
                 <select id="editCourseGrade" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
                   ${appState.grades.map(g => `<option value="${escapeHtml(g.id)}" ${c.gradeId === g.id ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}
                 </select>
               </div>
               <div>
                 <label class="block text-xs font-extrabold mb-1">سعر الكورس (ج.م) *</label>
-                <input id="editCoursePrice" type="number" min="0" required value="${Number(c.price || 0)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="editCoursePrice" type="number" min="0" required value="${Number(c.price || 0)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-black" />
               </div>
-              <div class="sm:col-span-2">
+              <div>
                 <label class="block text-xs font-extrabold mb-1">رابط الملزمة PDF</label>
                 <input id="editCoursePdf" type="url" value="${escapeHtml(c.pdfUrl || '')}" placeholder="https://..." class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
               </div>
@@ -3711,12 +3937,12 @@
               <div class="flex items-center gap-3">
                 <img id="editCourseCoverPreview" src="${currentCover}" class="w-20 h-20 rounded-2xl object-cover border border-theme/40 shadow" />
                 <div>
-                  <div class="text-xs font-black text-theme">غلاف الكورس الحالي (1080 × 1080)</div>
-                  <div class="text-[11px] text-slate-500 font-bold">اختر صورة جديدة لاستبدال الغلاف الحالي</div>
+                  <div class="text-xs font-black text-theme">تغيير صورة غلاف الكورس (1080×1080)</div>
+                  <div class="text-[11px] text-slate-500 font-bold">ارفع صورة جديدة وسيتم قصها تلقائياً 1080×1080</div>
                 </div>
               </div>
               <label class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
-                <i class="fa-solid fa-image ml-1"></i> تغيير الغلاف
+                <i class="fa-solid fa-image ml-1"></i> اختيار صورة جديدة
                 <input type="file" accept="image/*" onchange="handleEditCourseCoverUpload(event)" class="hidden" />
               </label>
             </div>
@@ -3728,7 +3954,7 @@
 
             <label class="flex items-center gap-2 text-xs font-extrabold cursor-pointer">
               <input id="editCoursePublished" type="checkbox" ${c.published !== false ? 'checked' : ''} />
-              <span>نشر الكورس وإظهاره للطلاب على الصفحة الرئيسية</span>
+              <span>نشر الكورس وإظهاره للطلاب في الواجهة الرئيسية</span>
             </label>
 
             <div class="flex justify-end gap-2 pt-2">
@@ -3739,9 +3965,9 @@
         openModal('adminEditModal');
       };
 
-      window.saveEditedCourse = async function (e, courseId) {
+      window.saveEditedCourse = async function (e, courseIdx) {
         e.preventDefault();
-        const c = appState.courses.find(item => item.id === courseId);
+        const c = appState.courses[courseIdx];
         if (!c) return;
         c.title = document.getElementById('editCourseTitle').value.trim();
         c.gradeId = document.getElementById('editCourseGrade').value;
@@ -3749,160 +3975,129 @@
         c.pdfUrl = document.getElementById('editCoursePdf').value.trim();
         c.description = document.getElementById('editCourseDesc').value.trim();
         c.published = document.getElementById('editCoursePublished').checked;
-        if (editCourseCoverBase64) {
-          c.coverImage = editCourseCoverBase64;
-          editCourseCoverBase64 = '';
-        }
+        if (editCourseCoverBase64) c.coverImage = editCourseCoverBase64;
+        editCourseCoverBase64 = '';
         await savePublicNode();
         closeModal('adminEditModal');
-        renderAdminSection('courses');
         renderPublicSections();
+        renderAdminSection('courses');
         showToast('تم حفظ تعديلات الكورس بنجاح!', 'success');
       };
 
-      window.openEditLessonModal = function (courseId, lessonId) {
-        const c = appState.courses.find(item => item.id === courseId);
-        const l = c ? (c.lessons || []).find(item => item.id === lessonId) : null;
+      window.openEditLessonModal = function (courseIdx, lessonIdx) {
+        const c = appState.courses[courseIdx];
+        const l = c?.lessons?.[lessonIdx];
         if (!c || !l) return;
         const decodedUrl = decodeMediaRef(l.videoUrl);
-        document.getElementById('adminEditModalTitle').textContent = `تعديل المحاضرة: ${l.title}`;
+        document.getElementById('adminEditModalTitle').textContent = `تعديل الحصة: ${l.title}`;
         document.getElementById('adminEditModalBody').innerHTML = `
-          <form onsubmit="saveEditedLesson(event, '${escapeHtml(courseId)}', '${escapeHtml(lessonId)}')" class="space-y-4">
+          <form onsubmit="saveEditedLesson(event, ${courseIdx}, ${lessonIdx})" class="space-y-4">
             <div>
-              <label class="block text-xs font-extrabold mb-1">عنوان المحاضرة *</label>
+              <label class="block text-xs font-extrabold mb-1">عنوان المحاضرة / الحصة *</label>
               <input id="editLessonTitle" type="text" required value="${escapeHtml(l.title)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
             </div>
             <div>
-              <label class="block text-xs font-extrabold mb-1">رابط الفيديو (YouTube / Google Drive / MP4) *</label>
-              <input id="editLessonUrl" type="url" required value="${escapeHtml(decodedUrl)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+              <label class="block text-xs font-extrabold mb-1">رابط الفيديو (يوتيوب أو جوجل درايف) *</label>
+              <input id="editLessonUrl" type="url" required value="${escapeHtml(decodedUrl)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" dir="ltr" />
             </div>
             <label class="flex items-center gap-2 text-xs font-extrabold cursor-pointer">
               <input id="editLessonFree" type="checkbox" ${l.isFree ? 'checked' : ''} />
-              <span>جعل هذه المحاضرة حصة تجريبية مجانية للجميع</span>
+              <span>جعل هذه المحاضرة مجانية كمعاينة للطلاب</span>
             </label>
             <div class="flex justify-end gap-2 pt-2">
               <button type="button" onclick="closeModal('adminEditModal')" class="px-4 py-2.5 rounded-2xl liquid-glass text-xs font-extrabold">إلغاء</button>
-              <button type="submit" class="btn-primary px-6 py-2.5 rounded-2xl text-xs font-extrabold">حفظ تعديلات المحاضرة</button>
+              <button type="submit" class="btn-primary px-6 py-2.5 rounded-2xl text-xs font-extrabold">حفظ تعديل الحصة</button>
             </div>
           </form>`;
         openModal('adminEditModal');
       };
 
-      window.saveEditedLesson = async function (e, courseId, lessonId) {
+      window.saveEditedLesson = async function (e, courseIdx, lessonIdx) {
         e.preventDefault();
-        const c = appState.courses.find(item => item.id === courseId);
-        const l = c ? (c.lessons || []).find(item => item.id === lessonId) : null;
+        const c = appState.courses[courseIdx];
+        const l = c?.lessons?.[lessonIdx];
         if (!c || !l) return;
         l.title = document.getElementById('editLessonTitle').value.trim();
         l.videoUrl = encodeMediaRef(document.getElementById('editLessonUrl').value.trim());
         l.isFree = document.getElementById('editLessonFree').checked;
         await savePublicNode();
         closeModal('adminEditModal');
-        renderAdminSection('courses');
         renderPublicSections();
-        showToast('تم حفظ تعديلات المحاضرة وتشفير الرابط!', 'success');
+        renderAdminSection('courses');
+        showToast('تم حفظ تعديل الحصة وتشفير الرابط بنجاح!', 'success');
       };
 
-      window.adminDeleteLesson = function (courseId, lessonId) {
-        const c = appState.courses.find(item => item.id === courseId);
-        if (!c) return;
-        showConfirmModal('حذف المحاضرة', 'هل أنت متأكد من حذف هذه المحاضرة نهائياً؟', async () => {
-          c.lessons = (c.lessons || []).filter(l => l.id !== lessonId);
+      window.adminDeleteLesson = function (courseIdx, lessonIdx) {
+        const c = appState.courses[courseIdx];
+        const l = c?.lessons?.[lessonIdx];
+        if (!c || !l) return;
+        showConfirmModal('حذف المحاضرة', `هل تريد حذف محاضرة «${l.title}» من الكورس؟`, async () => {
+          c.lessons.splice(lessonIdx, 1);
           await savePublicNode();
-          renderAdminSection('courses');
           renderPublicSections();
+          renderAdminSection('courses');
           showToast('تم حذف المحاضرة بنجاح', 'info');
         });
       };
 
-      window._setCardStudent = function (id) { selectedCardStudentId = id; renderAdminSection('center_attendance'); };
-      window.printStudentCardOnly = function () {
+      window.processCenterAttendanceScan = async function (e) {
+        e.preventDefault();
+        const codeInput = document.getElementById('scanStudentCodeInput'), rawCode = codeInput.value.trim().toUpperCase();
+        const groupId = document.getElementById('scanGroupSelect').value, unlockCourseId = document.getElementById('scanUnlockCourseSelect').value;
+        const student = appState.students.find(s => s.studentCode.toUpperCase() === rawCode);
+        if (!student) { showToast(`لا يوجد طالب بالكود ${rawCode}`, 'error'); return; }
+        const groupObj = appState.groups.find(g => g.id === groupId);
+        let unlockedTitle = 'حضور فقط';
+        if (unlockCourseId) {
+          const courseObj = appState.courses.find(c => c.id === unlockCourseId);
+          if (courseObj) {
+            if (!student.enrolledCourses.includes(courseObj.id)) student.enrolledCourses.push(courseObj.id);
+            unlockedTitle = courseObj.title;
+            student.notifications.unshift({ id: 'n_' + Date.now(), text: `تم تسجيل حضورك بالسنتر وفتح كورس «${courseObj.title}».`, date: new Date().toISOString().slice(0, 10), read: false });
+          }
+        }
+        appendStudentActivityLog(student, 'attendance', `حضور سنتر (${groupObj ? groupObj.name : 'مجموعة السنتر'})`, `الحصة المفتوحة: ${unlockedTitle}`);
+        await saveStudentRecord(student);
+        appState.attendance.push({ id: 'att_' + Date.now(), studentCode: student.studentCode, studentName: student.name, groupName: groupObj ? groupObj.name : 'مجموعة السنتر', unlockedCourseTitle: unlockedTitle, date: new Date().toLocaleString('ar-EG', { hour12: true }) });
+        await saveAdminOnlyNode();
+        codeInput.value = '';
+        renderAdminSection('center_attendance');
+        showToast(`تم تسجيل حضور ${student.name}!`, 'success');
+      };
+
+      window.printSingleStudentCard = function () {
         document.body.classList.remove('print-mode-report');
         document.body.classList.add('print-mode-card');
         window.print();
         setTimeout(() => document.body.classList.remove('print-mode-card'), 1000);
       };
 
-      window.processCenterAttendanceScan = async function (e) {
-        e.preventDefault();
-        const codeVal = document.getElementById('scanStudentCodeInput').value.trim().toUpperCase();
-        const groupId = document.getElementById('scanGroupSelect').value;
-        const courseId = document.getElementById('scanUnlockCourseSelect').value;
-        const st = appState.students.find(s => s.studentCode.toUpperCase() === codeVal);
-        if (!st) { showToast('كود الطالب غير مسجل!', 'error'); return; }
-        const grp = appState.groups.find(g => g.id === groupId), crs = appState.courses.find(c => c.id === courseId);
-        if (crs && !st.enrolledCourses.includes(crs.id)) st.enrolledCourses.push(crs.id);
-        st.notifications.unshift({ id: 'n_' + Date.now(), text: `تم تسجيل حضورك في السنتر (${grp ? grp.name : 'السنتر'}) وفتح «${crs ? crs.title : ''}».`, date: new Date().toISOString().slice(0, 10), read: false });
-        appendStudentActivityLog(st, 'attendance', `حضور سنتر: ${grp ? grp.name : 'السنتر'}`, `تم فتح كورس: ${crs ? crs.title : '-'}`);
-        await saveStudentRecord(st);
-        appState.attendance.unshift({ id: 'att_' + Date.now(), studentCode: st.studentCode, studentName: st.name, groupName: grp ? grp.name : 'السنتر', unlockedCourseTitle: crs ? crs.title : '-', date: new Date().toLocaleString('ar-EG', { hour12: true }) });
-        await saveAdminOnlyNode();
-        showToast(`تم تسجيل حضور ${st.name} وفتح الكورس بنجاح!`, 'success');
-      };
-
-      window.savePaymentGatewaySettings = async function (e) {
-        e.preventDefault();
-        appState.settings.vodafoneCashNumber = document.getElementById('cfgVodafoneNum').value.trim();
-        appState.settings.instapayAddress = document.getElementById('cfgInstapayAddr').value.trim();
-        appState.settings.instapayPhone = document.getElementById('cfgInstapayPhone').value.trim();
-        await savePublicNode();
-        showToast('تم حفظ بيانات الدفع بنجاح!', 'success');
-      };
-
-      window.confirmStudentPayment = async function (reqId, approve) {
+      window.approvePaymentRequest = async function (reqId) {
         const req = appState.paymentRequests.find(r => r.id === reqId);
-        if (!req) return;
-        req.status = approve ? 'approved' : 'rejected';
-        await savePaymentRecord(req);
+        if (!req || req.status !== 'pending') return;
         const st = appState.students.find(s => s.id === req.studentId);
-        if (st && approve) {
-          if (req.targetType === 'wallet') st.walletBalance = Number(st.walletBalance || 0) + Number(req.amount || 0);
-          else if (req.targetType === 'course' && !st.enrolledCourses.includes(req.targetId)) st.enrolledCourses.push(req.targetId);
+        if (st) {
+          if (req.targetType === 'wallet') {
+            st.walletBalance = Number(st.walletBalance || 0) + Number(req.amount || 0);
+            appendStudentActivityLog(st, 'payment_approved', `تأكيد شحن محفظة (+${req.amount} ج.م)`, `طريقة الدفع: ${req.method}`);
+          } else if (req.targetType === 'course' && req.targetId) {
+            if (!st.enrolledCourses.includes(req.targetId)) st.enrolledCourses.push(req.targetId);
+            appendStudentActivityLog(st, 'payment_approved', `تأكيد اشتراك كورس: ${req.targetTitle}`, `المبلغ: ${req.amount} ج.م (${req.method})`);
+          }
           st.notifications.unshift({ id: 'n_' + Date.now(), text: `تم تأكيد عملية الدفع (${req.targetTitle}) بنجاح!`, date: new Date().toISOString().slice(0, 10), read: false });
-          appendStudentActivityLog(st, 'payment_approved', `تأكيد الدفع: ${req.targetTitle}`, `المبلغ المؤكد: ${req.amount} ج.م`);
           await saveStudentRecord(st);
         }
-        renderAdminSection('payments');
-        showToast(approve ? 'تم تأكيد الدفع!' : 'تم الرفض', approve ? 'success' : 'info');
+        req.status = 'approved';
+        await savePaymentRecord(req);
+        showToast('تم تأكيد الدفع!', 'success');
       };
 
-      window.forceLogoutStudentDevices = async function (studentId) {
-        const st = appState.students.find(s => s.id === studentId);
-        if (!st) return;
-        st.activeDevices = [];
-        appendStudentActivityLog(st, 'security', 'إخراج من جميع الأجهزة', 'بواسطة إدارة المنصة');
-        await saveStudentRecord(st);
-        renderAdminSection('users');
-        showToast(`تم إخراج ${st.name} من جميع الأجهزة!`, 'success');
-      };
-
-      window.toggleSuspendStudent = async function (studentId) {
-        const st = appState.students.find(s => s.id === studentId);
-        if (!st) return;
-        st.suspended = !st.suspended;
-        if (st.suspended) st.activeDevices = [];
-        appendStudentActivityLog(st, 'security', st.suspended ? 'إيقاف الحساب مؤقتاً' : 'إعادة تفعيل الحساب', 'بواسطة إدارة المنصة');
-        await saveStudentRecord(st);
-        renderAdminSection('users');
-      };
-
-      window.adminDeleteStudent = function (studentId) {
-        showConfirmModal('حذف حساب الطالب', 'هل أنت متأكد من حذف حساب الطالب نهائياً من قاعدة البيانات؟', async () => {
-          if (firebaseDb) await firebaseDb.ref(`alhoot_students_v4/${studentId}`).remove();
-          showToast('تم حذف الطالب نهائياً', 'info');
-        });
-      };
-
-      window.sendStudentNotification = async function (e, studentId) {
-        e.preventDefault();
-        const st = appState.students.find(s => s.id === studentId);
-        if (!st) return;
-        const txt = e.target.notifMsg.value.trim();
-        st.notifications.unshift({ id: 'n_' + Date.now(), text: txt, date: new Date().toISOString().slice(0, 10), read: false });
-        appendStudentActivityLog(st, 'notification', 'استلام إشعار من المعلم', txt);
-        await saveStudentRecord(st);
-        e.target.reset();
-        showToast('تم إرسال الإشعار!', 'success');
+      window.rejectPaymentRequest = async function (reqId) {
+        const req = appState.paymentRequests.find(r => r.id === reqId);
+        if (!req) return;
+        req.status = 'rejected';
+        await savePaymentRecord(req);
+        showToast('تم رفض الطلب', 'info');
       };
 
       window.adminAddCourse = async function (e) {
@@ -3914,14 +4109,14 @@
         const description = document.getElementById('newCourseDesc').value.trim();
         const coverImage = newCourseCoverBase64 || createDefaultCourseCover(title, getGradeLabel(gradeId));
 
-        appState.courses.unshift({
+        appState.courses.push({
           id: 'c_' + Date.now(),
           title,
           gradeId,
           price,
           pdfUrl,
-          coverImage,
           description,
+          coverImage,
           published: true,
           lessons: [],
           exams: []
@@ -3929,89 +4124,155 @@
         newCourseCoverBase64 = '';
         await savePublicNode();
         renderAdminSection('courses');
-        renderPublicSections();
-        showToast('تم إضافة الكورس مع غلاف 1080×1080 بنجاح!', 'success');
+        showToast('تمت إضافة الكورس بغلاف 1080×1080 بنجاح!', 'success');
       };
-      window.adminDeleteCourse = function (courseId) {
-        showConfirmModal('حذف الكورس', 'حذف هذا الكورس نهائياً؟', async () => {
-          appState.courses = appState.courses.filter(c => c.id !== courseId);
-          await savePublicNode();
-          renderAdminSection('courses');
-          renderPublicSections();
-        });
+
+      window.adminDeleteCourse = async function (idx) {
+        appState.courses.splice(idx, 1);
+        await savePublicNode();
+        renderAdminSection('courses');
+        showToast('تم حذف الكورس', 'info');
       };
-      window.adminAddLesson = async function (e, courseId) {
+
+      window.adminAddLesson = async function (e, courseIdx) {
         e.preventDefault();
-        const c = appState.courses.find(x => x.id === courseId);
-        if (!c) return;
-        c.lessons.push({ id: 'l_' + Date.now(), title: e.target.lessonTitle.value.trim(), videoUrl: encodeMediaRef(e.target.lessonUrl.value.trim()), isFree: false });
+        const f = e.target;
+        const encoded = encodeMediaRef(f.lessonUrl.value.trim());
+        appState.courses[courseIdx].lessons.push({ id: 'l_' + Date.now(), title: f.lessonTitle.value.trim(), videoUrl: encoded, isFree: f.lessonFree.checked });
         await savePublicNode();
         renderAdminSection('courses');
         showToast('تمت إضافة المحاضرة وتشفير رابطها!', 'success');
       };
 
-      window.handleNewTeacherPhoto = function (e) { if (e.target.files[0]) compressImageFile(e.target.files[0], 600, b64 => { newTeacherPhotoBase64 = b64; showToast('تم تجهيز الصورة', 'info'); }); };
+      window.adminAddCourseExam = async function (e, courseIdx) {
+        e.preventDefault();
+        const f = e.target;
+        appState.courses[courseIdx].exams.push({ id: 'ex_' + Date.now(), title: f.examTitle.value.trim(), timing: f.examTiming.value, mandatory: f.examMandatory.checked, passingScore: 50, questions: [] });
+        await savePublicNode();
+        renderAdminSection('courses');
+        showToast('تم إنشاء الامتحان!', 'success');
+      };
+
+      window.adminAddExamQuestion = async function (e, courseIdx, examIdx) {
+        e.preventDefault();
+        const f = e.target;
+        appState.courses[courseIdx].exams[examIdx].questions.push({ q: f.qText.value.trim(), options: [f.opt0.value.trim(), f.opt1.value.trim(), f.opt2.value.trim(), f.opt3.value.trim()], answer: Number(f.correctIdx.value) });
+        await savePublicNode();
+        renderAdminSection('courses');
+        showToast('تمت إضافة السؤال!', 'success');
+      };
+
+      window.adminDeleteExam = async function (courseIdx, examIdx) {
+        appState.courses[courseIdx].exams.splice(examIdx, 1);
+        await savePublicNode();
+        renderAdminSection('courses');
+      };
+
+      window.forceLogoutStudentDevices = async function (stId) {
+        const st = appState.students.find(s => s.id === stId);
+        if (!st) return;
+        st.activeDevices = [];
+        appendStudentActivityLog(st, 'security', 'إخراج إجباري من جميع الأجهزة', 'بواسطة إدارة المنصة');
+        await saveStudentRecord(st);
+        renderAdminSection('users');
+        showToast('تم إخراجه من جميع الأجهزة فوراً!', 'success');
+      };
+
+      window.toggleSuspendStudent = async function (stId) {
+        const st = appState.students.find(s => s.id === stId);
+        if (!st) return;
+        st.suspended = !st.suspended;
+        if (st.suspended) st.activeDevices = [];
+        appendStudentActivityLog(st, 'security', st.suspended ? 'إيقاف الحساب مؤقتاً' : 'إعادة تفعيل الحساب', 'بواسطة إدارة المنصة');
+        await saveStudentRecord(st);
+        renderAdminSection('users');
+      };
+
+      window.adminDeleteStudent = async function (stId) {
+        if (!firebaseDb || !isAuthorizedAdmin()) return;
+        showConfirmModal('حذف حساب الطالب', 'هل أنت متأكد من حذف هذا الطالب نهائياً؟', async () => {
+          await firebaseDb.ref(`alhoot_students_v4/${stId}`).remove();
+          showToast('تم حذف الطالب', 'info');
+        });
+      };
+
+      window.sendStudentNotification = async function (e, stId) {
+        e.preventDefault();
+        const st = appState.students.find(s => s.id === stId);
+        if (!st) return;
+        const msgText = e.target.notifMsg.value.trim();
+        st.notifications.unshift({ id: 'n_' + Date.now(), text: msgText, date: new Date().toISOString().slice(0, 10), read: false });
+        appendStudentActivityLog(st, 'notification', 'استلام إشعار من المعلم', msgText);
+        await saveStudentRecord(st);
+        e.target.reset();
+        showToast('تم إرسال الإشعار!', 'success');
+      };
+
+      window.handleNewTeacherPhoto = function (e) { if (e.target.files[0]) compressImageFile(e.target.files[0], 700, b64 => { newTeacherPhotoBase64 = b64; }); };
       window.adminAddTeacher = async function (e) {
         e.preventDefault();
-        appState.teachers.push({ id: 't_' + Date.now(), name: document.getElementById('newTeacherName').value.trim(), role: document.getElementById('newTeacherRole').value.trim(), phone: document.getElementById('newTeacherPhone').value.trim(), bio: document.getElementById('newTeacherBio').value.trim(), photo: newTeacherPhotoBase64 || createDefaultTeacherPortrait(document.getElementById('newTeacherName').value.trim()) });
+        const name = document.getElementById('newTeacherName').value.trim();
+        appState.teachers.push({ id: 't_' + Date.now(), name, role: document.getElementById('newTeacherRole').value.trim(), phone: document.getElementById('newTeacherPhone').value.trim(), bio: document.getElementById('newTeacherBio').value.trim(), photo: newTeacherPhotoBase64 || createDefaultTeacherPortrait(name) });
         newTeacherPhotoBase64 = '';
         await savePublicNode();
         renderAdminSection('teachers');
-        showToast('تمت إضافة المعلم!', 'success');
       };
-      window.adminDeleteTeacher = async function (id) { appState.teachers = appState.teachers.filter(t => t.id !== id); await savePublicNode(); renderAdminSection('teachers'); };
+      window.adminDeleteTeacher = async function (idx) { appState.teachers.splice(idx, 1); await savePublicNode(); renderAdminSection('teachers'); };
 
       window.adminGenerateCodes = async function (e) {
         e.preventDefault();
-        const type = document.getElementById('codeTypeSelect').value;
-        const courseId = document.getElementById('codeCourseSelect').value;
-        const walletAmount = Number(document.getElementById('codeWalletAmountInput').value);
-        const count = Math.min(50, Math.max(1, Number(document.getElementById('codeCountInput').value)));
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const type = document.getElementById('codeGenType').value, courseId = document.getElementById('codeCourseId').value, walletAmount = Number(document.getElementById('codeWalletAmount').value || 100), count = Number(document.getElementById('codeCountInput').value || 5);
         for (let i = 0; i < count; i++) {
-          let rand = ''; for (let j = 0; j < 6; j++) rand += chars[Math.floor(Math.random() * chars.length)];
-          await saveCodeRecord({ code: `HOOT-${rand}`, type, courseId, walletAmount, usedBy: null });
+          const codeStr = 'HOOT-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+          await saveCodeRecord({ code: codeStr, type, courseId: type === 'course' ? courseId : '', walletAmount: type === 'wallet' ? walletAmount : 0, usedBy: null });
         }
-        showToast(`تم توليد ${count} كود مؤمّن بنجاح!`, 'success');
+        showToast(`تم توليد ${count} كود بأمان!`, 'success');
       };
 
       window.adminAddGroup = async function (e) {
         e.preventDefault();
-        appState.groups.push({ id: 'grp_' + Date.now(), name: document.getElementById('newGroupName').value.trim(), gradeId: document.getElementById('newGroupGrade').value, schedule: document.getElementById('newGroupSchedule').value.trim() });
+        appState.groups.push({ id: 'g_' + Date.now(), name: document.getElementById('newGroupName').value.trim(), gradeId: document.getElementById('newGroupGrade').value });
         await savePublicNode();
         renderAdminSection('groups');
       };
-      window.adminDeleteGroup = async function (id) { appState.groups = appState.groups.filter(g => g.id !== id); await savePublicNode(); renderAdminSection('groups'); };
+      window.adminDeleteGroup = async function (idx) { appState.groups.splice(idx, 1); await savePublicNode(); renderAdminSection('groups'); };
 
-      window.selectPresetTheme = async function (id) {
-        const p = THEME_PRESETS.find(x => x.id === id);
+      window.selectPresetTheme = async function (tid) {
+        const p = THEME_PRESETS.find(x => x.id === tid);
         if (!p) return;
-        appState.settings.themeId = p.id; appState.settings.primaryColor = p.primary;
-        applyColorTheme(p.primary, p.id);
+        appState.settings.themeId = tid; appState.settings.primaryColor = p.primary;
         await savePublicNode();
+        applyBrandingAndTheme();
         renderAdminSection('appearance');
       };
-      window.handleTeacherImageUpload = function (e) {
-        if (e.target.files[0]) compressImageFile(e.target.files[0], 800, async b64 => { appState.settings.teacherImage = b64; await savePublicNode(); applyBrandingAndTheme(); renderAdminSection('appearance'); showToast('تم تحديث الصورة!', 'success'); });
+      window.handleTeacherPhotoUpload = function (e) {
+        if (e.target.files[0]) compressImageFile(e.target.files[0], 800, async b64 => { appState.settings.teacherImage = b64; await savePublicNode(); applyBrandingAndTheme(); showToast('تم تحديث الصورة!', 'success'); });
       };
       window.saveGeneralSettings = async function (e) {
         e.preventDefault();
         appState.settings.platformName = document.getElementById('setPlatformName').value.trim();
         appState.settings.supervisor = document.getElementById('setSupervisor').value.trim();
-        appState.settings.subtitle = document.getElementById('setSubtitle').value.trim();
         appState.settings.whatsapp = document.getElementById('setWhatsapp').value.trim();
+        appState.settings.vodafoneCashNumber = document.getElementById('setVodafoneCash').value.trim();
+        appState.settings.instapayAddress = document.getElementById('setInstapayAddr').value.trim();
         appState.settings.announcement = document.getElementById('setAnnouncement').value.trim();
         await savePublicNode();
         applyBrandingAndTheme();
         showToast('تم حفظ الإعدادات!', 'success');
       };
 
-      // Boot Sequence
-      if (safeGetStorage(localStorage, 'alhoot_dark_mode') === '1') document.documentElement.classList.add('dark');
-      applyBrandingAndTheme();
-      renderPublicSections();
-      updateAuthUI();
-      initSecuredFirebaseAuth();
+      // 17. Initial Boot
+      (function init() {
+        if (safeGetStorage(localStorage, 'alhoot_dark_mode') === '1') {
+          document.documentElement.classList.add('dark');
+          if (document.getElementById('themeIcon')) document.getElementById('themeIcon').className = 'fa-solid fa-sun text-amber-400';
+          if (document.getElementById('adminThemeIcon')) document.getElementById('adminThemeIcon').className = 'fa-solid fa-sun text-amber-400';
+        }
+        applyBrandingAndTheme();
+        renderPublicSections();
+        updateAuthUI();
+        initSecuredFirebaseAuth();
+      })();
     })();
   </script>
 </body>
