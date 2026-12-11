@@ -12,9 +12,13 @@
   <meta name="apple-mobile-web-app-title" content="منصة الحوت" />
   <meta name="format-detection" content="telephone=no" />
 
-  <!-- DNS Prefetch & Preconnect for Ultra-Fast Network Handshake -->
+  <!-- Preconnect & DNS Prefetch for Ultra-Fast Network Handshake -->
   <link rel="dns-prefetch" href="https://amirahmed-85681-default-rtdb.firebaseio.com" />
   <link rel="preconnect" href="https://amirahmed-85681-default-rtdb.firebaseio.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.gstatic.com" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -29,26 +33,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   </noscript>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Deferred Firebase Compat SDKs (Does not block initial page render) -->
-  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
+  <!-- Instant Critical CSS & Splash Screen (Renders in 0ms before Tailwind loads) -->
   <style>
     :root {
       --primary: #0284c7;
@@ -68,25 +53,65 @@
       max-width: 100%;
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
+      margin: 0;
+      padding: 0;
     }
 
     body {
+      background-color: #f8fafc;
+      color: #0f172a;
       padding-bottom: calc(74px + var(--safe-bottom));
       background-image:
         radial-gradient(circle at 12% 14%, rgba(var(--primary-rgb), 0.14), transparent 36%),
         radial-gradient(circle at 88% 82%, rgba(var(--primary-rgb), 0.10), transparent 38%);
     }
 
+    html.dark body {
+      background-color: #020617;
+      color: #f1f5f9;
+    }
+
+    /* Instant Boot Loader Overlay */
+    #instantBootSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #instantBootSplash.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-crown {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.5);
+      animation: splashPulse 1.1s infinite ease-in-out;
+    }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
     @media (min-width: 768px) {
-      body {
-        padding-bottom: 0;
-      }
+      body { padding-bottom: 0; }
     }
 
     @media screen and (max-width: 768px) {
-      input, select, textarea {
-        font-size: 16px !important;
-      }
+      input, select, textarea { font-size: 16px !important; }
     }
 
     .safe-top-pad { padding-top: var(--safe-top); }
@@ -110,19 +135,17 @@
       transform: translateY(-2px);
       box-shadow: 0 14px 28px -6px rgba(var(--primary-rgb), 0.68);
     }
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
+    .btn-primary:active { transform: scale(0.98); }
 
     .liquid-glass {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px) saturate(150%);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.78);
       box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.11);
     }
     .dark .liquid-glass {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.90);
       border: 1px solid rgba(255, 255, 255, 0.09);
       box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
     }
@@ -242,8 +265,53 @@
       body.print-mode-codes .no-print { display: none !important; }
     }
   </style>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Deferred Firebase Compat SDKs (Does not block initial page render) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Instant Zero-Delay Splash Screen -->
+  <div id="instantBootSplash">
+    <div class="splash-crown">👑</div>
+    <div style="margin-top:16px;font-weight:900;font-size:20px;letter-spacing:0.3px;">منصة الحوت التعليمية</div>
+    <div style="margin-top:4px;font-weight:700;font-size:12px;color:#38bdf8;">مستر أمير أحمد • جاري تجهيز المنصة...</div>
+  </div>
+  <script>
+    // Auto-dismiss splash immediately once DOM is ready (max 450ms)
+    (function () {
+      try {
+        if (localStorage.getItem('alhoot_dark_mode') === '1') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+      window._dismissBootSplash = function () {
+        var el = document.getElementById('instantBootSplash');
+        if (el && !el.classList.contains('splash-hide')) {
+          el.classList.add('splash-hide');
+          setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 300);
+        }
+      };
+      setTimeout(window._dismissBootSplash, 450);
+    })();
+  </script>
 
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed top-4 left-3 right-3 sm:right-auto sm:left-4 sm:w-96 z-[130] flex flex-col gap-2 pointer-events-none safe-top-pad"></div>
@@ -908,14 +976,15 @@
       }, true);
 
       setInterval(() => {
+        const playerModal = document.getElementById('videoPlayerModal');
+        if (!playerModal || playerModal.classList.contains('hidden')) return;
         const widthDiff = window.outerWidth - window.innerWidth > 170;
         const heightDiff = window.outerHeight - window.innerHeight > 170;
-        const playerModal = document.getElementById('videoPlayerModal');
-        if ((widthDiff || heightDiff) && playerModal && !playerModal.classList.contains('hidden')) {
+        if (widthDiff || heightDiff) {
           const shield = document.getElementById('blackoutShield');
           if (shield) { shield.classList.remove('hidden'); shield.classList.add('flex'); }
         }
-      }, 2000);
+      }, 2500);
 
       // 2. Firebase Configuration & Verified Admin UID
       const ADMIN_UID = 'ZpHSr7T3hkZcrc3FKBX92OVBAuh1';
@@ -937,10 +1006,16 @@
       let listenersAttached = false;
       let loginGuardUntil = 0;
 
-      // Ultra-Fast REST Fetch for Immediate Public Data Sync before SDK boots
+      // Ultra-Fast REST Fetch with Timeout Guard for Immediate Public Data Sync
       async function fastFetchPublicRest() {
         try {
-          const res = await fetch(`${RTDB_URL}/alhoot_public_v4.json`, { cache: 'no-cache' });
+          const controller = new AbortController();
+          const timerId = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(`${RTDB_URL}/alhoot_public_v4.json`, {
+            cache: 'default',
+            signal: controller.signal
+          });
+          clearTimeout(timerId);
           if (!res.ok) return;
           const val = await res.json();
           if (val) {
@@ -1268,11 +1343,26 @@
         try {
           if (!val) return;
           const liteCopy = { ...val };
-          if (liteCopy.settings && String(liteCopy.settings.teacherImage || '').length > 250000) {
+          // Keep teacher image cached up to 800KB so it never reloads slowly
+          if (liteCopy.settings && String(liteCopy.settings.teacherImage || '').length > 800000) {
             liteCopy.settings = { ...liteCopy.settings, teacherImage: '' };
           }
           safeSetStorage(localStorage, PUBLIC_CACHE_KEY, JSON.stringify(liteCopy));
-        } catch (e) {}
+        } catch (e) {
+          // If localStorage quota exceeded, save slim version without heavy base64 images
+          try {
+            const ultraLite = {
+              nextStudentCodeNum: val.nextStudentCodeNum,
+              settings: { ...(val.settings || {}), teacherImage: '' },
+              homeUI: val.homeUI,
+              grades: toCleanArray(val.grades).map(g => ({ ...g, image: String(g.image || '').startsWith('http') ? g.image : '' })),
+              courses: toCleanArray(val.courses).map(c => ({ ...c, coverImage: String(c.coverImage || '').startsWith('http') ? c.coverImage : '' })),
+              teachers: toCleanArray(val.teachers).map(t => ({ ...t, photo: String(t.photo || '').startsWith('http') ? t.photo : '' })),
+              groups: val.groups
+            };
+            safeSetStorage(localStorage, PUBLIC_CACHE_KEY, JSON.stringify(ultraLite));
+          } catch (err) {}
+        }
       }
 
       function appendStudentActivityLog(studentObj, actionType, title, details = '') {
@@ -1445,7 +1535,7 @@
 
       function initSecuredFirebaseAuth() {
         if (typeof firebase === 'undefined') {
-          setTimeout(initSecuredFirebaseAuth, 60);
+          setTimeout(initSecuredFirebaseAuth, 80);
           return;
         }
         try {
@@ -1565,7 +1655,7 @@
         applyColorTheme(s.primaryColor, s.themeId);
       }
 
-      function compressImageFile(file, maxSize = 650, callback) {
+      function compressImageFile(file, maxSize = 480, callback) {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
@@ -1577,7 +1667,7 @@
             }
             canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            callback(canvas.toDataURL('image/webp', 0.8));
+            callback(canvas.toDataURL('image/webp', 0.75));
           };
           img.src = e.target.result;
         };
@@ -1589,7 +1679,7 @@
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const targetSize = 720;
+            const targetSize = 540;
             const canvas = document.createElement('canvas');
             canvas.width = targetSize;
             canvas.height = targetSize;
@@ -1600,7 +1690,7 @@
             const sy = Math.floor((img.height - minSide) / 2);
 
             ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, targetSize, targetSize);
-            callback(canvas.toDataURL('image/webp', 0.8));
+            callback(canvas.toDataURL('image/webp', 0.75));
           };
           img.src = e.target.result;
         };
@@ -2560,12 +2650,11 @@
           if (clickShield) clickShield.classList.remove('hidden');
           container.innerHTML = `<iframe id="activeVideoIframe" src="${sourceInfo.embedUrl}" onload="window._onPlayerIframeLoad()" class="w-full h-full border-0 pointer-events-none" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
           playerState.progressTimer = setInterval(() => {
-            subscribeToYouTubeTelemetry();
             if (playerState.isPlaying && !playerState.isSeeking && playerState.duration > 0) {
-              playerState.currentTime = Math.min(playerState.duration, playerState.currentTime + 0.5);
+              playerState.currentTime = Math.min(playerState.duration, playerState.currentTime + 1);
               syncProgressBarVisuals();
             }
-          }, 500);
+          }, 1000);
         }
 
         const unlocked = isCourseUnlocked(activePlayerCourse.id);
@@ -3125,134 +3214,111 @@
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <input id="newCoursePdf" type="url" placeholder="رابط ملزمة الكورس PDF" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                    <input id="newCourseDesc" type="text" required placeholder="وصف مختصر للكورس *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                    <input id="newCourseDesc" type="text" required placeholder="وصف مختصر للكورس ومحتواه *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
                   </div>
-                  <button type="submit" class="btn-primary px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold">+ حفظ ونشر الكورس</button>
+                  <button type="submit" class="btn-primary px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold">+ حفظ ونشر الكورس فوراً</button>
                 </form>
               </div>
               <div class="space-y-4">
-                ${appState.courses.map(course => {
-                  const coverUrl = sanitizeUrl(course.coverImage) !== '#' ? sanitizeUrl(course.coverImage) : createDefaultCourseCover(course.title, getGradeLabel(course.gradeId));
-                  return `
+                ${appState.courses.map(c => `
                   <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 dark:border-slate-800 pb-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 dark:border-slate-800 pb-3">
                       <div class="flex items-center gap-3.5">
-                        <img src="${coverUrl}" loading="lazy" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-theme/40 shadow shrink-0" />
-                        <div>
-                          <div class="flex flex-wrap items-center gap-2"><h4 class="text-base sm:text-lg font-black">${escapeHtml(course.title)}</h4><span class="px-2.5 py-0.5 rounded-full bg-theme-soft text-theme text-[11px] font-black">${escapeHtml(getGradeLabel(course.gradeId))}</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[11px] font-black">${course.price} ج.م</span></div>
-                          <p class="text-xs text-slate-500 mt-1 line-clamp-1">${escapeHtml(course.description)}</p>
-                        </div>
+                        <img src="${sanitizeUrl(c.coverImage) !== '#' ? sanitizeUrl(c.coverImage) : createDefaultCourseCover(c.title, getGradeLabel(c.gradeId))}" loading="lazy" class="w-16 h-16 rounded-2xl object-cover shrink-0 border border-theme/30 bg-slate-900 shadow" />
+                        <div><span class="px-2.5 py-0.5 rounded-full bg-theme-soft text-theme text-[11px] font-black">${escapeHtml(getGradeLabel(c.gradeId))}</span><h4 class="text-base sm:text-lg font-black mt-1">${escapeHtml(c.title)} (${Number(c.price)} ج.م)</h4></div>
                       </div>
                       <div class="flex items-center gap-2">
-                        <button type="button" onclick="openEditCourseModal('${escapeHtml(course.id)}')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold">تعديل الكورس</button>
-                        <button type="button" onclick="adminDeleteCourse('${escapeHtml(course.id)}')" class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-xs font-extrabold transition">حذف</button>
+                        <button type="button" onclick="openEditCourseModal('${escapeHtml(c.id)}')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold">تعديل</button>
+                        <button type="button" onclick="adminDeleteCourse('${escapeHtml(c.id)}')" class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">حذف</button>
                       </div>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                      <div class="p-3.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 space-y-3">
-                        <div class="text-xs font-black text-theme">المحاضرات (${(course.lessons || []).length})</div>
-                        <div class="space-y-1.5">
-                          ${(course.lessons || []).map((l, idx) => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/80 dark:bg-slate-900 text-xs font-bold"><span class="truncate">${idx + 1}. ${escapeHtml(l.title)} ${l.isFree ? '<span class="text-emerald-500">(مجانية)</span>' : ''}</span><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openEditLessonModal('${escapeHtml(course.id)}', '${escapeHtml(l.id)}')" class="px-2 py-1 rounded-lg bg-theme-soft text-theme font-extrabold"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="adminDeleteLesson('${escapeHtml(course.id)}', '${escapeHtml(l.id)}')" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-500 font-extrabold"><i class="fa-solid fa-trash"></i></button></div></div>`).join('') || '<p class="text-[11px] text-slate-500">لا توجد محاضرات بعد.</p>'}
-                        </div>
-                        <form onsubmit="adminAddLessonToCourse(event, '${escapeHtml(course.id)}')" class="space-y-2 pt-2 border-t border-slate-200/50 dark:border-slate-800">
-                          <input name="lessonTitle" type="text" required placeholder="عنوان المحاضرة الجديدة *" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                          <input name="lessonUrl" type="url" required placeholder="رابط الفيديو (يوتيوب أو جوجل درايف) *" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
-                          <div class="flex items-center justify-between gap-2"><label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer"><input name="lessonFree" type="checkbox" /><span>حصة مجانية</span></label><button type="submit" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold">+ إضافة محاضرة</button></div>
-                        </form>
-                      </div>
-                      <div class="p-3.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 space-y-3">
-                        <div class="text-xs font-black text-amber-600">الامتحانات (${(course.exams || []).length})</div>
-                        <div class="space-y-1.5">
-                          ${(course.exams || []).map(ex => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/80 dark:bg-slate-900 text-xs font-bold"><span>${escapeHtml(ex.title)} (${(ex.questions || []).length} سؤال)</span><button type="button" onclick="adminDeleteExam('${escapeHtml(course.id)}', '${escapeHtml(ex.id)}')" class="text-rose-500 font-extrabold">حذف</button></div>`).join('')}
-                        </div>
-                        <form onsubmit="adminAddExamToCourse(event, '${escapeHtml(course.id)}')" class="space-y-2 pt-2 border-t border-slate-200/50 dark:border-slate-800">
-                          <input name="examTitle" type="text" required placeholder="عنوان الامتحان *" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                          <div class="grid grid-cols-2 gap-2">
-                            <select name="examTiming" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="before">امتحان قبلي</option><option value="after">امتحان بعدي</option></select>
-                            <input name="passingScore" type="number" value="50" min="10" max="100" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                          </div>
-                          <label class="flex items-center gap-1.5 text-xs font-bold"><input name="examMandatory" type="checkbox" checked /><span>إلزامي قبل فتح المحاضرات</span></label>
-                          <textarea name="examRawQuestions" rows="2" required placeholder="السؤال | خيار1 | خيار2 | خيار3 | خيار4 | رقم_الصح(1-4)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-mono"></textarea>
-                          <button type="submit" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">+ إضافة امتحان</button>
-                        </form>
-                      </div>
+                    <form onsubmit="adminAddLesson(event, '${escapeHtml(c.id)}')" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <input name="lessonTitle" type="text" required placeholder="عنوان المحاضرة..." class="sm:col-span-4 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                      <input name="lessonUrl" type="url" required placeholder="رابط يوتيوب أو Google Drive..." class="sm:col-span-5 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+                      <label class="sm:col-span-1 flex items-center justify-center gap-1 text-xs font-bold"><input name="lessonFree" type="checkbox" /> مجاني</label>
+                      <button type="submit" class="sm:col-span-2 btn-primary py-2 rounded-xl text-xs font-extrabold">+ محاضرة</button>
+                    </form>
+                    <div class="space-y-1.5">
+                      ${(c.lessons || []).map((l, idx) => `<div class="p-2.5 rounded-xl bg-white/60 dark:bg-slate-900/60 flex items-center justify-between text-xs"><span class="font-bold">${idx + 1}. ${escapeHtml(l.title)} ${l.isFree ? '<span class="text-emerald-500 font-black">(مجاني)</span>' : ''}</span><div class="flex items-center gap-3"><button type="button" onclick="openEditLessonModal('${escapeHtml(c.id)}', '${escapeHtml(l.id)}')" class="text-theme font-extrabold">تعديل</button><button type="button" onclick="adminDeleteLesson('${escapeHtml(c.id)}', '${escapeHtml(l.id)}')" class="text-rose-500 font-extrabold">حذف</button></div></div>`).join('')}
                     </div>
-                  </div>`;
-                }).join('')}
+                    <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800 space-y-2">
+                      <form onsubmit="adminAddCourseExam(event, '${escapeHtml(c.id)}')" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <input name="examTitle" type="text" required placeholder="اسم الامتحان..." class="sm:col-span-5 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                        <select name="examTiming" class="sm:col-span-3 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="before">امتحان قبلي</option><option value="after">امتحان بعدي</option></select>
+                        <label class="sm:col-span-2 flex items-center justify-center gap-1 text-xs font-bold"><input name="examMandatory" type="checkbox" checked /> إلزامي</label>
+                        <button type="submit" class="sm:col-span-2 bg-amber-600 text-white py-2 rounded-xl text-xs font-extrabold">+ امتحان</button>
+                      </form>
+                      ${(c.exams || []).map(ex => `<div class="p-3 rounded-2xl bg-amber-500/10 space-y-2"><div class="flex items-center justify-between text-xs"><strong class="text-amber-600">${escapeHtml(ex.title)} (${(ex.questions || []).length} سؤال)</strong><button type="button" onclick="adminDeleteExam('${escapeHtml(c.id)}', '${escapeHtml(ex.id)}')" class="text-rose-500 font-extrabold">حذف</button></div><form onsubmit="adminAddExamQuestion(event, '${escapeHtml(c.id)}', '${escapeHtml(ex.id)}')" class="grid grid-cols-1 sm:grid-cols-12 gap-1.5"><input name="qText" type="text" required placeholder="نص السؤال..." class="sm:col-span-4 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-xs" /><input name="opt0" type="text" required placeholder="أ" class="sm:col-span-2 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-xs" /><input name="opt1" type="text" required placeholder="ب" class="sm:col-span-2 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-xs" /><input name="opt2" type="text" required placeholder="ج" class="sm:col-span-2 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-xs" /><select name="ans" class="sm:col-span-1 px-1 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-xs"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option></select><button type="submit" class="sm:col-span-1 btn-primary rounded-lg text-xs font-black">+</button></form></div>`).join('')}
+                    </div>
+                  </div>`).join('')}
               </div>
             </div>`;
         }
         else if (id === 'center_attendance') {
           if (!selectedCardStudentId && appState.students.length) selectedCardStudentId = appState.students[0].id;
-          const cardSt = appState.students.find(s => s.id === selectedCardStudentId) || appState.students[0];
+          const cardSt = appState.students.find(s => s.id === selectedCardStudentId);
           main.innerHTML = `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div class="lg:col-span-7 space-y-5">
-                <div class="liquid-glass rounded-3xl p-5 sm:p-6 border-2 border-theme/40">
-                  <h3 class="text-lg font-black mb-1">تسجيل حضور السنتر وفتح الحصة</h3>
-                  <form onsubmit="adminScanStudentAttendance(event)" class="space-y-3 mt-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <select id="attGroupSelect" required class="px-3.5 py-3 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.groups.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</select>
-                      <select id="attUnlockCourseSelect" required class="px-3.5 py-3 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.courses.map(c => `<option value="${escapeHtml(c.id)}">فتح: ${escapeHtml(c.title)}</option>`).join('')}</select>
-                    </div>
-                    <div class="flex gap-2">
-                      <input id="attScanCodeInput" type="text" required placeholder="HOOT-1001" class="flex-1 px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-theme font-mono text-base font-black uppercase" />
-                      <button type="submit" class="btn-primary px-6 py-3.5 rounded-2xl text-xs font-black">تسجيل</button>
-                    </div>
+                <div class="liquid-glass rounded-3xl p-5 sm:p-6">
+                  <h3 class="text-base sm:text-lg font-black mb-3">تسجيل حضور السنتر</h3>
+                  <form onsubmit="adminRegisterCenterAttendance(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <input id="scanStudentCodeInput" type="text" required placeholder="HOOT-1001" class="sm:col-span-5 px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-900 border-2 border-theme text-xs font-mono font-black uppercase" />
+                    <select id="attendanceCourseSelect" class="sm:col-span-4 px-3 py-3 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="">حضور فقط</option>${appState.courses.map(c => `<option value="${escapeHtml(c.id)}">فتح: ${escapeHtml(c.title)}</option>`).join('')}</select>
+                    <button type="submit" class="sm:col-span-3 btn-primary py-3 rounded-2xl text-xs font-extrabold">تسجيل</button>
                   </form>
                 </div>
-                <div class="liquid-glass rounded-3xl p-5 space-y-2 max-h-72 overflow-y-auto">
-                  ${(appState.attendance || []).map(a => `<div class="p-3 rounded-2xl bg-white/60 dark:bg-slate-900/60 flex items-center justify-between text-xs"><div><strong>${escapeHtml(a.studentName)}</strong> (${escapeHtml(a.studentCode)}) — ${escapeHtml(a.groupName)}</div><span class="text-emerald-500 font-extrabold">${escapeHtml(a.date)}</span></div>`).join('') || '<p class="text-xs text-slate-500">لا يوجد حضور مسجل.</p>'}
+                <div class="liquid-glass rounded-3xl p-5">
+                  <h4 class="text-sm font-black mb-3">سجل الحضور (${appState.attendance.length})</h4>
+                  <div class="space-y-2 max-h-72 overflow-y-auto">${appState.attendance.map(a => `<div class="p-3 rounded-2xl bg-white/60 dark:bg-slate-900/60 flex items-center justify-between text-xs"><div><strong>${escapeHtml(a.studentName)}</strong> (${escapeHtml(a.studentCode)})</div><span class="text-slate-500">${escapeHtml(a.date)}</span></div>`).join('')}</div>
                 </div>
               </div>
-              <div class="lg:col-span-5">
-                <div class="liquid-glass rounded-3xl p-5 space-y-4">
-                  <select onchange="selectedCardStudentId=this.value; renderAdminSection('center_attendance')" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
-                    ${appState.students.map(s => `<option value="${escapeHtml(s.id)}" ${cardSt && cardSt.id === s.id ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.studentCode)})</option>`).join('')}
-                  </select>
-                  ${cardSt ? `<div id="printableStudentCardArea" class="rounded-3xl p-5 bg-slate-900 text-white border-2 border-sky-500/40"><div class="flex justify-between items-start"><div><div class="text-xs text-sky-400 font-black">منصة الحوت</div><h4 class="text-lg font-black mt-1">${escapeHtml(cardSt.name)}</h4><div class="mt-2 px-3 py-1 rounded-xl bg-sky-500/20 text-sky-300 font-mono text-sm font-black inline-block">${escapeHtml(cardSt.studentCode)}</div></div><div>${generateMiniQrSvg(cardSt.studentCode)}</div></div></div><button type="button" onclick="printStudentCard()" class="btn-primary w-full py-3 rounded-2xl text-xs font-extrabold">طباعة الكارت</button>` : ''}
-                </div>
+              <div class="lg:col-span-5 liquid-glass rounded-3xl p-5 space-y-4">
+                <select onchange="selectedCardStudentId=this.value; renderAdminSection('center_attendance')" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.students.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === selectedCardStudentId ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.studentCode)})</option>`).join('')}</select>
+                ${cardSt ? `<div id="printableStudentCardArea" class="rounded-[28px] p-5 bg-slate-900 text-white shadow-2xl space-y-3"><div class="flex items-center justify-between"><div><div class="text-lg font-black">${escapeHtml(cardSt.name)}</div><div class="text-xs text-sky-400 font-mono font-black">${escapeHtml(cardSt.studentCode)}</div></div>${generateMiniQrSvg(cardSt.studentCode)}</div></div><button type="button" onclick="printStudentCard()" class="btn-primary w-full py-3 rounded-2xl text-xs font-extrabold">طباعة الكارت</button>` : ''}
               </div>
             </div>`;
         }
         else if (id === 'payments') {
           main.innerHTML = `
-            <div class="space-y-6">
-              <div class="liquid-glass rounded-3xl p-5">
-                <h3 class="text-base font-black mb-3">إعدادات أرقام الدفع</h3>
-                <form onsubmit="adminSavePaymentSettings(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <input id="setVfCash" type="text" value="${escapeHtml(appState.settings.vodafoneCashNumber)}" placeholder="فودافون كاش" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-black" />
-                  <input id="setInstapayAddr" type="text" value="${escapeHtml(appState.settings.instapayAddress)}" placeholder="عنوان إنستا باي" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-black" />
-                  <button type="submit" class="btn-primary py-2.5 rounded-2xl text-xs font-extrabold">حفظ الأرقام</button>
-                </form>
-              </div>
-              <div class="space-y-3">
-                ${(appState.paymentRequests || []).map(p => `<div class="liquid-glass rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3"><div><strong class="text-sm">${escapeHtml(p.studentName)}</strong> (${escapeHtml(p.studentCode)}) — <span class="text-emerald-500 font-black">${p.amount} ج.م</span><div class="text-xs text-slate-500">${escapeHtml(p.method)} • من: ${escapeHtml(p.senderInfo)} • ${escapeHtml(p.targetTitle)}</div></div>${p.status === 'pending' ? `<div class="flex gap-2"><button type="button" onclick="adminApprovePayment('${escapeHtml(p.id)}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">تأكيد</button><button type="button" onclick="adminRejectPayment('${escapeHtml(p.id)}')" class="px-4 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">رفض</button></div>` : `<span class="text-xs font-black">${p.status === 'approved' ? 'مؤكد ✓' : 'مرفوض ✗'}</span>`}</div>`).join('') || '<p class="text-xs text-slate-500">لا توجد طلبات دفع.</p>'}
-              </div>
+            <div class="space-y-3">
+              ${appState.paymentRequests.map(req => `
+                <div class="liquid-glass rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="font-black text-sm">${escapeHtml(req.studentName)} (${escapeHtml(req.studentCode)}) — ${Number(req.amount)} ج.م (${escapeHtml(req.method)})</div>
+                    <div class="text-xs text-slate-500">${escapeHtml(req.targetTitle)} • محول من: ${escapeHtml(req.senderInfo)}</div>
+                  </div>
+                  ${req.status === 'pending' ? `<div class="flex gap-2"><button type="button" onclick="adminApprovePayment('${escapeHtml(req.id)}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">تأكيد</button><button type="button" onclick="adminRejectPayment('${escapeHtml(req.id)}')" class="px-4 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">رفض</button></div>` : `<span class="text-xs font-black">${req.status === 'approved' ? 'تم التأكيد' : 'مرفوض'}</span>`}
+                </div>`).join('') || '<div class="liquid-glass rounded-3xl p-6 text-center text-xs font-bold">لا توجد طلبات دفع.</div>'}
             </div>`;
         }
         else if (id === 'users') {
           main.innerHTML = `
             <div class="space-y-5">
-              <div class="liquid-glass rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-                <div class="flex-1 relative">
-                  <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                  <input id="adminStudentSearchInput" type="text" value="${escapeHtml(studentSearchQuery)}" oninput="handleStudentSearchInput(this.value)" placeholder="ابحث برقم تليفون الطالب، رقم ولي الأمر، كود الطالب (HOOT-...)، أو الاسم..." class="w-full pr-10 pl-4 py-3 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold" />
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <select onchange="handleStudentGradeFilter(this.value)" class="px-3.5 py-3 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
-                    <option value="all" ${studentGradeFilter === 'all' ? 'selected' : ''}>كل الصفوف الدراسية</option>
-                    ${appState.grades.map(g => `<option value="${escapeHtml(g.id)}" ${studentGradeFilter === g.id ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}
-                  </select>
-                  <button type="button" onclick="exportAllStudentsExcel()" class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
-                    <i class="fa-solid fa-file-excel"></i><span>تصدير Excel للكل</span>
+              <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3 border border-theme/25">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm sm:text-base font-black"><i class="fa-solid fa-magnifying-glass text-theme ml-1.5"></i> بحث سريع وتقارير الطلاب (${appState.students.length} طالب)</h3>
+                    <p id="filteredStudentsCounter" class="text-[11px] text-slate-500 font-bold mt-0.5">عرض ${getFilteredStudentsList().length} من إجمالي ${appState.students.length} طالب</p>
+                  </div>
+                  <button type="button" onclick="exportAllStudentsExcel()" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-file-excel"></i><span>تصدير كشف الكل Excel</span>
                   </button>
-                  <span id="filteredStudentsCounter" class="px-3.5 py-3 rounded-2xl bg-theme-soft text-theme text-xs font-black whitespace-nowrap"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                  <div class="sm:col-span-8 relative">
+                    <i class="fa-solid fa-search absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" value="${escapeHtml(studentSearchQuery)}" oninput="handleStudentSearchInput(this.value)" placeholder="ابحث برقم هاتف الطالب، رقم ولي الأمر، كود الطالب (HOOT-1001)، أو الاسم..." class="w-full pr-9 pl-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  </div>
+                  <div class="sm:col-span-4">
+                    <select onchange="handleStudentGradeFilter(this.value)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                      <option value="all" ${studentGradeFilter === 'all' ? 'selected' : ''}>جميع الصفوف الدراسية</option>
+                      ${appState.grades.map(g => `<option value="${escapeHtml(g.id)}" ${studentGradeFilter === g.id ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}
+                    </select>
+                  </div>
                 </div>
               </div>
-              <div id="studentsListContainer" class="space-y-4">
-                ${renderStudentsCardsHtml()}
-              </div>
+              <div id="studentsListContainer" class="space-y-4">${renderStudentsCardsHtml()}</div>
             </div>`;
         }
         else if (id === 'teachers') {
@@ -3260,25 +3326,22 @@
           main.innerHTML = `
             <div class="space-y-6">
               <div class="liquid-glass rounded-3xl p-5">
-                <h3 class="text-base font-black mb-3">إضافة معلم جديد</h3>
-                <form onsubmit="adminAddTeacher(event)" class="space-y-3">
-                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <input id="newTeacherName" type="text" required placeholder="اسم المعلم *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                    <input id="newTeacherRole" type="text" required placeholder="المادة / الصفة *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                    <input type="file" accept="image/*" onchange="handleNewTeacherPhotoUpload(event)" class="text-xs font-bold" />
-                  </div>
-                  <button type="submit" class="btn-primary px-6 py-2.5 rounded-2xl text-xs font-extrabold">+ إضافة المعلم</button>
+                <form onsubmit="adminAddTeacher(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <input id="newTeacherName" type="text" required placeholder="اسم المعلم *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <input id="newTeacherRole" type="text" required placeholder="المسمى الوظيفي *" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <input type="file" accept="image/*" onchange="handleNewTeacherPhotoUpload(event)" class="px-3 py-2 rounded-2xl bg-white/80 dark:bg-slate-900 text-xs" />
+                  <input id="newTeacherBio" type="text" placeholder="نبذة مختصرة" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <button type="submit" class="md:col-span-2 btn-primary py-3 rounded-2xl text-xs font-extrabold">+ إضافة المعلم</button>
                 </form>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                ${appState.teachers.map(t => `<div class="liquid-glass rounded-3xl p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><img src="${sanitizeUrl(t.photo)}" loading="lazy" class="w-14 h-14 rounded-2xl object-cover" /><div><h4 class="font-black text-sm">${escapeHtml(t.name)}</h4><p class="text-xs text-theme font-bold">${escapeHtml(t.role)}</p></div></div><button type="button" onclick="adminDeleteTeacher('${escapeHtml(t.id)}')" class="text-rose-500 text-xs font-extrabold">حذف</button></div>`).join('')}
+                ${appState.teachers.map(t => `<div class="liquid-glass rounded-3xl p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><img src="${sanitizeUrl(t.photo)}" loading="lazy" class="w-14 h-14 rounded-2xl object-cover" /><div><div class="font-black text-sm">${escapeHtml(t.name)}</div><div class="text-xs text-theme">${escapeHtml(t.role)}</div></div></div><div class="flex gap-2"><button type="button" onclick="openEditTeacherModal('${escapeHtml(t.id)}')" class="btn-primary px-3 py-1.5 rounded-xl text-xs font-extrabold">تعديل</button><button type="button" onclick="adminDeleteTeacher('${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">حذف</button></div></div>`).join('')}
               </div>
             </div>`;
         }
         else if (id === 'codes') {
-          const allCodes = appState.codes || [];
-          const filteredCodes = allCodes.filter(c => {
-            const matchTarget = codeFilterTarget === 'all' || (codeFilterTarget === 'wallet' && c.type === 'wallet') || (codeFilterTarget === c.courseId);
+          const filteredCodes = appState.codes.filter(c => {
+            const matchTarget = codeFilterTarget === 'all' || (codeFilterTarget === 'wallet' && c.type === 'wallet') || (codeFilterTarget === 'all_courses' && c.type === 'course' && c.courseId === 'all') || (c.type === 'course' && c.courseId === codeFilterTarget);
             const matchStatus = codeFilterStatus === 'all' || (codeFilterStatus === 'available' && !c.usedBy) || (codeFilterStatus === 'used' && Boolean(c.usedBy));
             return matchTarget && matchStatus;
           });
@@ -3286,91 +3349,72 @@
           main.innerHTML = `
             <div class="space-y-6">
               <div class="liquid-glass rounded-3xl p-5 sm:p-6">
-                <h3 class="text-base sm:text-lg font-black mb-4"><i class="fa-solid fa-ticket text-theme ml-1.5"></i> توليد أكواد شحن أو فتح كورسات</h3>
-                <form onsubmit="adminGenerateCodes(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div>
-                    <label class="block text-xs font-extrabold mb-1">نوع الكود</label>
-                    <select id="codeTypeSelect" onchange="document.getElementById('codeWalletAmtBox').classList.toggle('hidden', this.value !== 'wallet'); document.getElementById('codeCourseSelectBox').classList.toggle('hidden', this.value === 'wallet');" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
-                      <option value="course">كود فتح كورس</option>
-                      <option value="wallet">كود شحن محفظة</option>
-                    </select>
-                  </div>
-                  <div id="codeCourseSelectBox">
-                    <label class="block text-xs font-extrabold mb-1">الكورس المستهدف</label>
-                    <select id="codeCourseSelect" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
-                      <option value="all">جميع الكورسات (شامل)</option>
-                      ${appState.courses.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)} (${escapeHtml(getGradeLabel(c.gradeId))})</option>`).join('')}
-                    </select>
-                  </div>
-                  <div id="codeWalletAmtBox" class="hidden">
-                    <label class="block text-xs font-extrabold mb-1">قيمة الشحن (ج.م)</label>
-                    <input id="codeWalletAmount" type="number" value="100" min="10" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-extrabold mb-1">عدد الأكواد</label>
-                    <input id="codeCountInput" type="number" value="10" min="1" max="100" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                  </div>
-                  <div class="flex items-end">
-                    <button type="submit" class="btn-primary w-full py-2.5 rounded-2xl text-xs font-extrabold">+ توليد الأكواد الآن</button>
-                  </div>
+                <h3 class="text-base sm:text-lg font-black mb-3"><i class="fa-solid fa-ticket text-theme ml-1.5"></i> توليد أكواد شحن أو أكواد كورسات جديدة</h3>
+                <form onsubmit="adminGenerateCodes(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                  <select id="codeGenTarget" onchange="document.getElementById('codeGenWalletAmt').classList.toggle('hidden', this.value !== 'wallet')" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                    <option value="wallet">شحن رصيد المحفظة</option>
+                    <option value="all">فتح جميع كورسات المنصة</option>
+                    ${appState.courses.map(c => `<option value="${escapeHtml(c.id)}">كورس: ${escapeHtml(c.title)}</option>`).join('')}
+                  </select>
+                  <input id="codeGenWalletAmt" type="number" min="10" value="100" placeholder="القيمة بالجنيه" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <input id="codeGenCount" type="number" min="1" max="100" value="10" placeholder="عدد الأكواد" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <button type="submit" class="btn-primary py-2.5 rounded-2xl text-xs font-extrabold">+ توليد الأكواد</button>
                 </form>
               </div>
 
-              <div class="liquid-glass rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="liquid-glass rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border border-theme/30">
                 <div class="flex flex-wrap items-center gap-2 flex-1">
-                  <select onchange="codeFilterTarget=this.value; renderAdminSection('codes')" class="px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
-                    <option value="all" ${codeFilterTarget === 'all' ? 'selected' : ''}>كل الكورسات والأنواع (${allCodes.length})</option>
+                  <select onchange="codeFilterTarget=this.value; renderAdminSection('codes')" class="px-3.5 py-2 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                    <option value="all" ${codeFilterTarget === 'all' ? 'selected' : ''}>كل أنواع الأكواد (${appState.codes.length})</option>
                     <option value="wallet" ${codeFilterTarget === 'wallet' ? 'selected' : ''}>أكواد شحن المحفظة فقط</option>
+                    <option value="all_courses" ${codeFilterTarget === 'all_courses' ? 'selected' : ''}>أكواد فتح جميع الكورسات</option>
                     ${appState.courses.map(c => `<option value="${escapeHtml(c.id)}" ${codeFilterTarget === c.id ? 'selected' : ''}>كورس: ${escapeHtml(c.title)}</option>`).join('')}
                   </select>
-                  <select onchange="codeFilterStatus=this.value; renderAdminSection('codes')" class="px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
-                    <option value="available" ${codeFilterStatus === 'available' ? 'selected' : ''}>الأكواد المتاحة فقط</option>
+                  <select onchange="codeFilterStatus=this.value; renderAdminSection('codes')" class="px-3.5 py-2 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                    <option value="available" ${codeFilterStatus === 'available' ? 'selected' : ''}>الأكواد المتاحة (غير المستخدمة)</option>
                     <option value="used" ${codeFilterStatus === 'used' ? 'selected' : ''}>الأكواد المستخدمة</option>
-                    <option value="all" ${codeFilterStatus === 'all' ? 'selected' : ''}>الكل</option>
+                    <option value="all" ${codeFilterStatus === 'all' ? 'selected' : ''}>الكل (المتاح والمستخدم)</option>
                   </select>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" onclick="printFilteredCodesPdf()" class="px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
-                    <i class="fa-solid fa-file-pdf"></i><span>طباعة / تصدير PDF (${filteredCodes.length})</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="printCodesSheetPdf()" class="px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-file-pdf"></i><span>طباعة الأكواد PDF (${filteredCodes.length})</span>
                   </button>
-                  <button type="button" onclick="exportFilteredCodesExcel()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                  <button type="button" onclick="exportCodesCsvSheet()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
                     <i class="fa-solid fa-file-excel"></i><span>تصدير Excel</span>
                   </button>
                 </div>
               </div>
 
-              <div id="printableCodesSheetArea" class="liquid-glass rounded-3xl p-4 sm:p-6">
-                <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4 text-center">
+              <div id="printableCodesSheetArea" class="space-y-4">
+                <div class="hidden print:block text-center border-b-2 border-slate-900 pb-3 mb-4">
                   <h2 class="text-xl font-black">${escapeHtml(appState.settings.platformName)} — ${escapeHtml(appState.settings.supervisor)}</h2>
-                  <p class="text-xs font-bold text-slate-600 mt-1">كروت وأكواد تفعيل الكورسات والمحفظة • عدد الكروت: ${filteredCodes.length}</p>
+                  <p class="text-xs font-bold mt-1">كروت شحن وتفعيل الكورسات الإلكترونية • عدد الكروت: ${filteredCodes.length}</p>
                 </div>
 
-                ${filteredCodes.length ? `
-                  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-                    ${filteredCodes.map(c => {
-                      const targetTitle = c.type === 'wallet'
-                        ? `شحن محفظة: ${c.walletAmount} ج.م`
-                        : (c.courseId === 'all' ? 'شامل جميع الكورسات' : (appState.courses.find(x => x.id === c.courseId)?.title || 'كورس دراسي'));
-                      return `
-                        <div class="p-3.5 rounded-2xl border-2 border-dashed ${c.usedBy ? 'border-slate-300 dark:border-slate-700 opacity-65' : 'border-theme/60 bg-white/80 dark:bg-slate-900/80'} flex flex-col justify-between gap-2">
-                          <div class="flex items-center justify-between text-[10px] font-black text-slate-500">
-                            <span>${escapeHtml(appState.settings.platformName)}</span>
-                            <span class="px-2 py-0.5 rounded-full ${c.usedBy ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-600'}">${c.usedBy ? 'مستخدم' : 'متاح'}</span>
-                          </div>
-                          <div class="text-center py-1.5">
-                            <div class="font-mono text-base font-black tracking-wider text-theme select-all">${escapeHtml(c.code)}</div>
-                            <div class="text-[11px] font-extrabold mt-1 line-clamp-1">${escapeHtml(targetTitle)}</div>
-                          </div>
-                          <div class="flex items-center justify-between pt-1.5 border-t border-slate-200/60 dark:border-slate-800 text-[10px] no-print">
-                            <span class="text-slate-400 truncate max-w-[120px]">${c.usedBy ? escapeHtml(c.usedBy) : 'جاهز للطباعة'}</span>
-                            <div class="flex items-center gap-1.5">
-                              <button type="button" onclick="navigator.clipboard?.writeText('${escapeHtml(c.code)}'); showToast('تم نسخ الكود: ${escapeHtml(c.code)}', 'info')" class="text-theme font-black hover:underline">نسخ</button>
-                              <button type="button" onclick="adminDeleteCode('${escapeHtml(c.code)}')" class="text-rose-500 font-black hover:underline">حذف</button>
-                            </div>
-                          </div>
-                        </div>`;
-                    }).join('')}
-                  </div>` : `<div class="text-center py-10 text-xs font-bold text-slate-500">لا توجد أكواد مطابقة للفلتر المختار حالياً.</div>`}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  ${filteredCodes.map(c => {
+                    const cObj = c.type === 'course' && c.courseId !== 'all' ? appState.courses.find(x => x.id === c.courseId) : null;
+                    const labelTitle = c.type === 'wallet'
+                      ? `كارت شحن محفظة (${c.walletAmount} ج.م)`
+                      : (c.courseId === 'all' ? 'كارت شامل لجميع الكورسات' : (cObj ? `كورس: ${cObj.title}` : 'تفعيل كورس'));
+                    return `
+                      <div class="liquid-glass rounded-2xl p-4 border-2 border-dashed ${c.usedBy ? 'border-slate-300 opacity-60' : 'border-theme/60'} flex flex-col justify-between gap-2.5 bg-white dark:bg-slate-900">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-200/70 dark:border-slate-800 pb-2">
+                          <span class="text-[11px] font-black text-theme"><i class="fa-solid fa-crown ml-1"></i> ${escapeHtml(appState.settings.platformName)}</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${c.usedBy ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-600'}">${c.usedBy ? 'مستخدم' : 'جاهز للتفعيل'}</span>
+                        </div>
+                        <div class="text-center py-1">
+                          <div class="text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1">${escapeHtml(labelTitle)}</div>
+                          <div class="px-3 py-2 rounded-xl bg-slate-950 text-sky-400 font-mono text-base font-black tracking-wider select-all">${escapeHtml(c.code)}</div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10px] text-slate-500 font-bold pt-1">
+                          <span>${c.usedBy ? `استخدمه: ${escapeHtml(c.usedBy)}` : 'يُفعل من قسم المحفظة بالمنصة'}</span>
+                          <button type="button" onclick="navigator.clipboard?.writeText('${escapeHtml(c.code)}'); showToast('تم نسخ الكود: ${escapeHtml(c.code)}', 'info')" class="no-print text-theme font-black hover:underline">نسخ</button>
+                        </div>
+                      </div>`;
+                  }).join('') || `<div class="col-span-full liquid-glass rounded-3xl p-8 text-center text-xs font-bold text-slate-500">لا توجد أكواد مطابقة للفلتر المحدد حالياً.</div>`}
+                </div>
               </div>
             </div>`;
         }
@@ -3378,77 +3422,105 @@
           main.innerHTML = `
             <div class="space-y-6">
               <div class="liquid-glass rounded-3xl p-5">
-                <form onsubmit="adminAddGroup(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
-                  <input id="groupNameInput" type="text" required placeholder="اسم المجموعة *" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                  <select id="groupGradeSelect" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.grades.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</select>
-                  <input id="groupScheduleInput" type="text" required placeholder="المواعيد *" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <form onsubmit="adminAddGroup(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input id="newGroupName" type="text" required placeholder="اسم المجموعة *" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                  <select id="newGroupGrade" class="px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.grades.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</select>
                   <button type="submit" class="btn-primary py-2.5 rounded-2xl text-xs font-extrabold">+ إضافة مجموعة</button>
                 </form>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                ${appState.groups.map(gr => `<div class="liquid-glass rounded-3xl p-4 flex items-center justify-between"><div><h4 class="font-black text-sm">${escapeHtml(gr.name)}</h4><div class="text-xs text-slate-500">${escapeHtml(getGradeLabel(gr.gradeId))} • ${escapeHtml(gr.schedule)}</div></div><button type="button" onclick="adminDeleteGroup('${escapeHtml(gr.id)}')" class="text-rose-500 text-xs font-extrabold">حذف</button></div>`).join('')}
+                ${appState.groups.map(gr => `<div class="liquid-glass rounded-3xl p-4 flex items-center justify-between"><div><div class="font-black">${escapeHtml(gr.name)}</div><div class="text-xs text-slate-500">${escapeHtml(getGradeLabel(gr.gradeId))}</div></div><button type="button" onclick="adminDeleteGroup('${escapeHtml(gr.id)}')" class="text-rose-500 text-xs font-extrabold">حذف</button></div>`).join('')}
               </div>
             </div>`;
         }
         else if (id === 'appearance') {
           main.innerHTML = `
-            <div class="space-y-6">
-              <div class="liquid-glass rounded-3xl p-5">
-                <h3 class="text-base font-black mb-3">اختر لون المنصة</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                  ${THEME_PRESETS.map(t => `<button type="button" onclick="selectThemePreset('${t.id}')" class="p-3 rounded-2xl liquid-glass text-center border-2 ${appState.settings.themeId === t.id ? 'border-theme' : 'border-transparent'}"><div class="w-8 h-8 rounded-full mx-auto mb-1" style="background:${t.primary}"></div><div class="text-xs font-black">${t.name}</div></button>`).join('')}
-                </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="liquid-glass rounded-3xl p-5 space-y-4">
+                <h3 class="text-base font-black">ألوان المنصة</h3>
+                <div class="grid grid-cols-2 gap-2.5">${THEME_PRESETS.map(t => `<button type="button" onclick="adminSelectThemePreset('${t.id}', '${t.primary}')" class="p-3 rounded-2xl border ${appState.settings.themeId === t.id ? 'border-theme bg-theme-soft' : ''} text-xs font-extrabold">${t.name}</button>`).join('')}</div>
               </div>
-              <div class="liquid-glass rounded-3xl p-5 space-y-3">
-                <h3 class="text-base font-black">صورة مستر أمير أحمد</h3>
-                <input type="file" accept="image/*" onchange="handleTeacherImageUpload(event)" class="text-xs font-bold" />
+              <div class="liquid-glass rounded-3xl p-5 space-y-4">
+                <h3 class="text-base font-black">صورة المعلم</h3>
+                <input type="file" accept="image/*" onchange="handleTeacherImageUpload(event)" class="w-full text-xs" />
+                <img id="adminTeacherPreview" src="${sanitizeUrl(appState.settings.teacherImage)}" class="w-28 h-28 rounded-2xl object-cover" />
               </div>
             </div>`;
         }
         else if (id === 'settings') {
+          const s = appState.settings;
           main.innerHTML = `
-            <div class="liquid-glass rounded-3xl p-6 max-w-xl">
-              <form onsubmit="adminSaveSettings(event)" class="space-y-4">
-                <input id="setPlatformName" type="text" value="${escapeHtml(appState.settings.platformName)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="setSubtitle" type="text" value="${escapeHtml(appState.settings.subtitle)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="setSupervisor" type="text" value="${escapeHtml(appState.settings.supervisor)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <input id="setWhatsapp" type="text" value="${escapeHtml(appState.settings.whatsapp)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-                <textarea id="setAnnouncement" rows="2" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${escapeHtml(appState.settings.announcement)}</textarea>
-                <button type="submit" class="btn-primary px-6 py-3 rounded-2xl text-xs font-extrabold">حفظ الإعدادات</button>
-              </form>
-            </div>`;
+            <form onsubmit="adminSaveSettings(event)" class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input id="setPlatformName" type="text" value="${escapeHtml(s.platformName)}" placeholder="اسم المنصة" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setSubtitle" type="text" value="${escapeHtml(s.subtitle)}" placeholder="الشعار" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setSupervisor" type="text" value="${escapeHtml(s.supervisor)}" placeholder="اسم المعلم" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setWhatsapp" type="text" value="${escapeHtml(s.whatsapp)}" placeholder="واتساب الدعم" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setVfNumber" type="text" value="${escapeHtml(s.vodafoneCashNumber)}" placeholder="فودافون كاش" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="setIpAddress" type="text" value="${escapeHtml(s.instapayAddress)}" placeholder="إنستا باي" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+              </div>
+              <input id="setAnnouncement" type="text" value="${escapeHtml(s.announcement)}" placeholder="شريط التنبيهات" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+              <button type="submit" class="btn-primary px-6 py-3 rounded-2xl text-xs font-extrabold">حفظ الإعدادات</button>
+            </form>`;
         }
       }
 
-      // 16. Admin CRUD Actions
+      // 16. Admin Actions
+      window.printCodesSheetPdf = function () {
+        document.body.classList.remove('print-mode-card', 'print-mode-report');
+        document.body.classList.add('print-mode-codes');
+        window.print();
+        setTimeout(() => document.body.classList.remove('print-mode-codes'), 1000);
+      };
+
+      window.exportCodesCsvSheet = function () {
+        const filteredCodes = appState.codes.filter(c => {
+          const matchTarget = codeFilterTarget === 'all' || (codeFilterTarget === 'wallet' && c.type === 'wallet') || (codeFilterTarget === 'all_courses' && c.type === 'course' && c.courseId === 'all') || (c.type === 'course' && c.courseId === codeFilterTarget);
+          const matchStatus = codeFilterStatus === 'all' || (codeFilterStatus === 'available' && !c.usedBy) || (codeFilterStatus === 'used' && Boolean(c.usedBy));
+          return matchTarget && matchStatus;
+        });
+        const rows = [
+          ['الكود', 'النوع / الكورس', 'الحالة', 'المستخدم'],
+          ...filteredCodes.map(c => {
+            const cObj = c.type === 'course' && c.courseId !== 'all' ? appState.courses.find(x => x.id === c.courseId) : null;
+            const title = c.type === 'wallet' ? `شحن محفظة (${c.walletAmount} ج.م)` : (c.courseId === 'all' ? 'جميع الكورسات' : (cObj ? cObj.title : 'كورس'));
+            return [c.code, title, c.usedBy ? 'مستخدم' : 'متاح', c.usedBy || '-'];
+          })
+        ];
+        const csvContent = '\ufeff' + rows.map(r => r.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        triggerBlobDownload(new Blob([csvContent], { type: 'text/csv;charset=utf-8;' }), `اكواد_منصة_الحوت_${new Date().toISOString().slice(0, 10)}.csv`);
+        showToast('تم تصدير ملف الأكواد بنجاح!', 'success');
+      };
+
       window.handleNewGradeCoverUpload = function (e) {
-        const file = e.target.files[0]; if (!file) return;
-        cropAndResizeSquare1080(file, (b64) => {
-          newGradeCoverBase64 = b64;
+        const file = e.target.files[0];
+        if (!file) return;
+        cropAndResizeSquare1080(file, (base64) => {
+          newGradeCoverBase64 = base64;
           const prev = document.getElementById('newGradeCoverPreview');
-          if (prev) prev.src = b64;
-          showToast('تم تجهيز صورة الصف بمقاس مربع بنجاح!', 'success');
+          if (prev) prev.src = base64;
+          showToast('تم تجهيز صورة الصف (مربع) بنجاح!', 'success');
         });
       };
 
       window.handleEditGradeCoverUpload = function (e) {
-        const file = e.target.files[0]; if (!file) return;
-        cropAndResizeSquare1080(file, (b64) => {
-          editGradeCoverBase64 = b64;
+        const file = e.target.files[0];
+        if (!file) return;
+        cropAndResizeSquare1080(file, (base64) => {
+          editGradeCoverBase64 = base64;
           const prev = document.getElementById('editGradeCoverPreview');
-          if (prev) prev.src = b64;
+          if (prev) prev.src = base64;
           showToast('تم تحديث صورة الصف بنجاح!', 'success');
         });
       };
 
       window.adminAddGrade = async function (e) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
         const name = document.getElementById('newGradeName').value.trim();
         const description = document.getElementById('newGradeDesc').value.trim();
         const urlInput = document.getElementById('newGradeImageUrl').value.trim();
-        const image = newGradeCoverBase64 || urlInput || createGradeSvgCover(name, description);
-        appState.grades.push({ id: 'grade_' + Date.now(), name, description, image });
+        const finalImg = newGradeCoverBase64 || urlInput || createGradeSvgCover(name, description);
+        appState.grades.push({ id: 'grade_' + Date.now(), name, description, image: finalImg });
         newGradeCoverBase64 = '';
         await savePublicNode();
         renderAdminSection('grades');
@@ -3456,34 +3528,24 @@
         showToast('تمت إضافة الصف الدراسي بنجاح!', 'success');
       };
 
-      window.adminMoveGrade = async function (idx, dir) {
-        if (!isAuthorizedAdmin()) return;
-        const targetIdx = idx + dir;
-        if (targetIdx < 0 || targetIdx >= appState.grades.length) return;
-        const temp = appState.grades[idx];
-        appState.grades[idx] = appState.grades[targetIdx];
-        appState.grades[targetIdx] = temp;
-        await savePublicNode();
-        renderAdminSection('grades');
-        renderPublicSections();
-      };
-
       window.openEditGradeModal = function (gradeId) {
-        const g = appState.grades.find(x => x.id === gradeId); if (!g) return;
+        const g = appState.grades.find(item => item.id === gradeId);
+        if (!g) return;
         editGradeCoverBase64 = '';
         const currentImg = sanitizeUrl(g.image) !== '#' ? sanitizeUrl(g.image) : createGradeSvgCover(g.name, g.description);
         document.getElementById('adminEditModalTitle').textContent = `تعديل الصف الدراسي: ${g.name}`;
         document.getElementById('adminEditModalBody').innerHTML = `
           <form onsubmit="saveEditedGrade(event, '${escapeHtml(g.id)}')" class="space-y-4">
-            <input id="editGradeName" type="text" required value="${escapeHtml(g.name)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-            <input id="editGradeDesc" type="text" value="${escapeHtml(g.description || '')}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
-              <div class="sm:col-span-9 space-y-2">
-                <label class="block text-xs font-extrabold text-theme">تغيير صورة الصف (مربع)</label>
-                <input type="file" accept="image/*" onchange="handleEditGradeCoverUpload(event)" class="w-full text-xs font-bold" />
-                <input id="editGradeImageUrl" type="url" value="${String(g.image || '').startsWith('http') ? escapeHtml(g.image) : ''}" placeholder="أو رابط صورة مباشر..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+            <div><label class="block text-xs font-extrabold mb-1">اسم الصف الدراسي *</label><input id="editGradeName" type="text" required value="${escapeHtml(g.name)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" /></div>
+            <div><label class="block text-xs font-extrabold mb-1">وصف مختصر</label><input id="editGradeDesc" type="text" value="${escapeHtml(g.description || '')}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" /></div>
+            <div class="p-3.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <img id="editGradeCoverPreview" src="${currentImg}" class="w-20 h-20 rounded-2xl object-cover border-2 border-theme shrink-0" />
+                <div class="flex-1 space-y-2">
+                  <input type="file" accept="image/*" onchange="handleEditGradeCoverUpload(event)" class="w-full text-xs font-bold" />
+                  <input id="editGradeImageUrl" type="url" value="${String(g.image || '').startsWith('http') ? escapeHtml(g.image) : ''}" placeholder="أو رابط صورة مباشر..." class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+                </div>
               </div>
-              <div class="sm:col-span-3 flex justify-center"><img id="editGradeCoverPreview" src="${currentImg}" class="w-20 h-20 rounded-2xl object-cover border-2 border-theme" /></div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
               <button type="button" onclick="closeModal('adminEditModal')" class="px-4 py-2.5 rounded-2xl liquid-glass text-xs font-extrabold">إلغاء</button>
@@ -3495,7 +3557,8 @@
 
       window.saveEditedGrade = async function (e, gradeId) {
         e.preventDefault();
-        const g = appState.grades.find(x => x.id === gradeId); if (!g) return;
+        const g = appState.grades.find(item => item.id === gradeId);
+        if (!g) return;
         g.name = document.getElementById('editGradeName').value.trim();
         g.description = document.getElementById('editGradeDesc').value.trim();
         const urlVal = document.getElementById('editGradeImageUrl').value.trim();
@@ -3506,13 +3569,23 @@
         closeModal('adminEditModal');
         renderAdminSection('grades');
         renderPublicSections();
-        showToast('تم حفظ تعديلات الصف الدراسي بنجاح!', 'success');
+        showToast('تم حفظ تعديلات الصف الدراسي!', 'success');
+      };
+
+      window.adminMoveGrade = async function (idx, delta) {
+        const target = idx + delta;
+        if (target < 0 || target >= appState.grades.length) return;
+        const temp = appState.grades[idx];
+        appState.grades[idx] = appState.grades[target];
+        appState.grades[target] = temp;
+        await savePublicNode();
+        renderAdminSection('grades');
+        renderPublicSections();
       };
 
       window.adminDeleteGrade = function (gradeId) {
-        if (!isAuthorizedAdmin()) return;
-        if (appState.grades.length <= 1) { showToast('يجب الإبقاء على صف دراسي واحد على الأقل!', 'error'); return; }
-        showConfirmModal('حذف الصف الدراسي', 'هل تريد حذف هذا الصف الدراسي نهائياً؟', async () => {
+        const linkedCourses = appState.courses.filter(c => c.gradeId === gradeId).length;
+        showConfirmModal('حذف الصف الدراسي', linkedCourses > 0 ? `يوجد ${linkedCourses} كورس مرتبط بهذا الصف، هل تريد الحذف؟` : 'حذف هذا الصف الدراسي نهائياً؟', async () => {
           appState.grades = appState.grades.filter(g => g.id !== gradeId);
           await savePublicNode();
           renderAdminSection('grades');
@@ -3522,187 +3595,206 @@
       };
 
       window.handleNewCourseCoverUpload = function (e) {
-        const file = e.target.files[0]; if (!file) return;
-        cropAndResizeSquare1080(file, (b64) => {
-          newCourseCoverBase64 = b64;
+        const file = e.target.files[0];
+        if (!file) return;
+        cropAndResizeSquare1080(file, (base64) => {
+          newCourseCoverBase64 = base64;
           const prev = document.getElementById('newCourseCoverPreview');
-          if (prev) prev.src = b64;
-          showToast('تم تجهيز غلاف الكورس بنجاح!', 'success');
+          if (prev) prev.src = base64;
+          showToast('تم تجهيز غلاف الكورس (مربع) بنجاح!', 'success');
         });
       };
 
       window.handleEditCourseCoverUpload = function (e) {
-        const file = e.target.files[0]; if (!file) return;
-        cropAndResizeSquare1080(file, (b64) => {
-          editCourseCoverBase64 = b64;
+        const file = e.target.files[0];
+        if (!file) return;
+        cropAndResizeSquare1080(file, (base64) => {
+          editCourseCoverBase64 = base64;
           const prev = document.getElementById('editCourseCoverPreview');
-          if (prev) prev.src = b64;
-          showToast('تم تحديث صورة غلاف الكورس بنجاح!', 'success');
+          if (prev) prev.src = base64;
+          showToast('تم تجهيز الغلاف الجديد بنجاح!', 'success');
         });
       };
 
+      window.adminCreateCourse = async function (e) {
+        e.preventDefault();
+        const title = document.getElementById('newCourseTitle').value.trim();
+        const gradeId = document.getElementById('newCourseGrade').value;
+        const price = Number(document.getElementById('newCoursePrice').value);
+        const urlCover = document.getElementById('newCourseCoverUrl').value.trim();
+        const finalCover = newCourseCoverBase64 || urlCover || createDefaultCourseCover(title, getGradeLabel(gradeId));
+
+        appState.courses.unshift({
+          id: 'course_' + Date.now(), title, gradeId, price, coverImage: finalCover,
+          pdfUrl: document.getElementById('newCoursePdf').value.trim(),
+          description: document.getElementById('newCourseDesc').value.trim(),
+          published: true, lessons: [], exams: []
+        });
+        newCourseCoverBase64 = '';
+        await savePublicNode();
+        renderAdminSection('courses');
+        renderPublicSections();
+        showToast('تم نشر الكورس بنجاح!', 'success');
+      };
+
       window.openEditCourseModal = function (courseId) {
-        const c = appState.courses.find(x => x.id === courseId); if (!c) return;
+        const c = appState.courses.find(item => item.id === courseId);
+        if (!c) return;
         editCourseCoverBase64 = '';
         const currentCover = sanitizeUrl(c.coverImage) !== '#' ? sanitizeUrl(c.coverImage) : createDefaultCourseCover(c.title, getGradeLabel(c.gradeId));
         document.getElementById('adminEditModalTitle').textContent = `تعديل الكورس: ${c.title}`;
         document.getElementById('adminEditModalBody').innerHTML = `
           <form onsubmit="saveEditedCourse(event, '${escapeHtml(c.id)}')" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="block text-xs font-extrabold mb-1">عنوان الكورس *</label><input id="editCourseTitle" type="text" required value="${escapeHtml(c.title)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" /></div>
-              <div><label class="block text-xs font-extrabold mb-1">الصف الدراسي *</label><select id="editCourseGrade" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.grades.map(g => `<option value="${escapeHtml(g.id)}" ${c.gradeId === g.id ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</select></div>
+            <input id="editCourseTitle" type="text" required value="${escapeHtml(c.title)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+            <div class="grid grid-cols-2 gap-3">
+              <select id="editCourseGrade" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${appState.grades.map(g => `<option value="${escapeHtml(g.id)}" ${c.gradeId === g.id ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</select>
+              <input id="editCoursePrice" type="number" min="0" required value="${Number(c.price)}" class="px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="block text-xs font-extrabold mb-1">السعر (ج.م) *</label><input id="editCoursePrice" type="number" min="0" required value="${Number(c.price || 0)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" /></div>
-              <div><label class="block text-xs font-extrabold mb-1">رابط ملزمة PDF</label><input id="editCoursePdf" type="url" value="${escapeHtml(c.pdfUrl || '')}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" /></div>
-            </div>
-            <div><label class="block text-xs font-extrabold mb-1">وصف الكورس *</label><textarea id="editCourseDesc" rows="2" required class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${escapeHtml(c.description || '')}</textarea></div>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
-              <div class="sm:col-span-9 space-y-2">
-                <label class="block text-xs font-extrabold text-theme">تغيير صورة غلاف الكورس</label>
-                <input type="file" accept="image/*" onchange="handleEditCourseCoverUpload(event)" class="w-full text-xs font-bold" />
-                <input id="editCourseCoverUrl" type="url" value="${String(c.coverImage || '').startsWith('http') ? escapeHtml(c.coverImage) : ''}" placeholder="أو رابط صورة غلاف مباشر..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+            <div class="p-3.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <img id="editCourseCoverPreview" src="${currentCover}" class="w-20 h-20 rounded-2xl object-cover border-2 border-theme shrink-0" />
+                <div class="flex-1 space-y-2">
+                  <input type="file" accept="image/*" onchange="handleEditCourseCoverUpload(event)" class="w-full text-xs font-bold" />
+                  <input id="editCourseCoverUrl" type="url" value="${String(c.coverImage || '').startsWith('http') ? escapeHtml(c.coverImage) : ''}" placeholder="أو رابط صورة غلاف مباشر..." class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+                </div>
               </div>
-              <div class="sm:col-span-3 flex justify-center"><img id="editCourseCoverPreview" src="${currentCover}" class="w-20 h-20 rounded-2xl object-cover border-2 border-theme" /></div>
             </div>
-            <div class="flex justify-end gap-2 pt-2">
-              <button type="button" onclick="closeModal('adminEditModal')" class="px-4 py-2.5 rounded-2xl liquid-glass text-xs font-extrabold">إلغاء</button>
-              <button type="submit" class="btn-primary px-6 py-2.5 rounded-2xl text-xs font-extrabold">حفظ التعديلات</button>
-            </div>
+            <input id="editCoursePdf" type="url" value="${escapeHtml(c.pdfUrl || '')}" placeholder="رابط ملزمة PDF" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+            <textarea id="editCourseDesc" rows="2" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold">${escapeHtml(c.description || '')}</textarea>
+            <button type="submit" class="btn-primary w-full py-3 rounded-2xl text-xs font-extrabold">حفظ التعديلات</button>
           </form>`;
         openModal('adminEditModal');
       };
 
       window.saveEditedCourse = async function (e, courseId) {
         e.preventDefault();
-        const c = appState.courses.find(x => x.id === courseId); if (!c) return;
+        const c = appState.courses.find(item => item.id === courseId);
+        if (!c) return;
         c.title = document.getElementById('editCourseTitle').value.trim();
         c.gradeId = document.getElementById('editCourseGrade').value;
         c.price = Number(document.getElementById('editCoursePrice').value);
-        c.pdfUrl = document.getElementById('editCoursePdf').value.trim() || '#';
-        c.description = document.getElementById('editCourseDesc').value.trim();
-        const urlVal = document.getElementById('editCourseCoverUrl').value.trim();
+        const urlCover = document.getElementById('editCourseCoverUrl').value.trim();
         if (editCourseCoverBase64) c.coverImage = editCourseCoverBase64;
-        else if (urlVal) c.coverImage = urlVal;
+        else if (urlCover) c.coverImage = urlCover;
+        c.pdfUrl = document.getElementById('editCoursePdf').value.trim();
+        c.description = document.getElementById('editCourseDesc').value.trim();
         editCourseCoverBase64 = '';
         await savePublicNode();
         closeModal('adminEditModal');
         renderAdminSection('courses');
         renderPublicSections();
-        showToast('تم حفظ تعديلات الكورس بنجاح!', 'success');
+        showToast('تم حفظ تعديلات الكورس!', 'success');
+      };
+
+      window.adminDeleteCourse = function (id) {
+        showConfirmModal('حذف الكورس', 'حذف الكورس نهائياً؟', async () => {
+          appState.courses = appState.courses.filter(c => c.id !== id);
+          await savePublicNode();
+          renderAdminSection('courses');
+          renderPublicSections();
+        });
+      };
+
+      window.adminAddLesson = async function (e, courseId) {
+        e.preventDefault();
+        const course = appState.courses.find(c => c.id === courseId);
+        if (!course) return;
+        const form = e.target;
+        course.lessons.push({ id: 'les_' + Date.now(), title: form.lessonTitle.value.trim(), videoUrl: encodeMediaRef(form.lessonUrl.value.trim()), isFree: form.lessonFree.checked });
+        await savePublicNode();
+        renderAdminSection('courses');
+        showToast('تمت إضافة المحاضرة', 'success');
       };
 
       window.openEditLessonModal = function (courseId, lessonId) {
-        const c = appState.courses.find(x => x.id === courseId);
-        const l = (c?.lessons || []).find(x => x.id === lessonId);
-        if (!c || !l) return;
-        const decodedUrl = decodeMediaRef(l.videoUrl);
-        document.getElementById('adminEditModalTitle').textContent = `تعديل المحاضرة: ${l.title}`;
+        const course = appState.courses.find(c => c.id === courseId);
+        const lesson = (course?.lessons || []).find(l => l.id === lessonId);
+        if (!lesson) return;
+        document.getElementById('adminEditModalTitle').textContent = 'تعديل المحاضرة';
         document.getElementById('adminEditModalBody').innerHTML = `
-          <form onsubmit="saveEditedLesson(event, '${escapeHtml(c.id)}', '${escapeHtml(l.id)}')" class="space-y-4">
-            <div><label class="block text-xs font-extrabold mb-1">عنوان المحاضرة *</label><input id="editLessonTitle" type="text" required value="${escapeHtml(l.title)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" /></div>
-            <div><label class="block text-xs font-extrabold mb-1">رابط الفيديو *</label><input id="editLessonUrl" type="url" required value="${escapeHtml(decodedUrl)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" /></div>
-            <label class="flex items-center gap-2 text-xs font-bold cursor-pointer"><input id="editLessonFree" type="checkbox" ${l.isFree ? 'checked' : ''} /><span>حصة مجانية مفتوحة للجميع</span></label>
-            <div class="flex justify-end gap-2 pt-2">
-              <button type="button" onclick="closeModal('adminEditModal')" class="px-4 py-2.5 rounded-2xl liquid-glass text-xs font-extrabold">إلغاء</button>
-              <button type="submit" class="btn-primary px-6 py-2.5 rounded-2xl text-xs font-extrabold">حفظ التعديلات</button>
-            </div>
+          <form onsubmit="saveEditedLesson(event, '${escapeHtml(courseId)}', '${escapeHtml(lessonId)}')" class="space-y-4">
+            <input id="editLessonTitle" type="text" required value="${escapeHtml(lesson.title)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+            <input id="editLessonUrl" type="url" required value="${escapeHtml(decodeMediaRef(lesson.videoUrl))}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+            <label class="flex items-center gap-2 text-xs font-extrabold"><input id="editLessonFree" type="checkbox" ${lesson.isFree ? 'checked' : ''} /><span>حصة تجريبية مجانية</span></label>
+            <button type="submit" class="btn-primary w-full py-3 rounded-2xl text-xs font-extrabold">حفظ التعديلات</button>
           </form>`;
         openModal('adminEditModal');
       };
 
       window.saveEditedLesson = async function (e, courseId, lessonId) {
         e.preventDefault();
-        const c = appState.courses.find(x => x.id === courseId);
-        const l = (c?.lessons || []).find(x => x.id === lessonId);
-        if (!c || !l) return;
-        l.title = document.getElementById('editLessonTitle').value.trim();
-        l.videoUrl = encodeMediaRef(document.getElementById('editLessonUrl').value.trim());
-        l.isFree = document.getElementById('editLessonFree').checked;
+        const course = appState.courses.find(c => c.id === courseId);
+        const lesson = (course?.lessons || []).find(l => l.id === lessonId);
+        if (!lesson) return;
+        lesson.title = document.getElementById('editLessonTitle').value.trim();
+        lesson.videoUrl = encodeMediaRef(document.getElementById('editLessonUrl').value.trim());
+        lesson.isFree = document.getElementById('editLessonFree').checked;
         await savePublicNode();
         closeModal('adminEditModal');
         renderAdminSection('courses');
-        showToast('تم حفظ تعديلات المحاضرة بنجاح!', 'success');
+        showToast('تم حفظ تعديلات المحاضرة', 'success');
       };
 
-      window.adminCreateCourse = async function (e) {
-        e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
-        const title = document.getElementById('newCourseTitle').value.trim();
-        const gradeId = document.getElementById('newCourseGrade').value;
-        const price = Number(document.getElementById('newCoursePrice').value);
-        const urlCover = document.getElementById('newCourseCoverUrl').value.trim();
-        const coverImage = newCourseCoverBase64 || urlCover || createDefaultCourseCover(title, getGradeLabel(gradeId));
-        appState.courses.unshift({
-          id: 'course_' + Date.now(), title, gradeId, price, coverImage,
-          pdfUrl: document.getElementById('newCoursePdf').value.trim() || '#',
-          description: document.getElementById('newCourseDesc').value.trim(), published: true, lessons: [], exams: []
-        });
-        newCourseCoverBase64 = '';
-        await savePublicNode();
-        renderAdminSection('courses');
-        renderPublicSections();
-        showToast('تم إنشاء الكورس بنجاح!', 'success');
-      };
-      window.adminDeleteCourse = function (courseId) {
-        if (!isAuthorizedAdmin()) return;
-        showConfirmModal('حذف الكورس', 'هل تريد حذف هذا الكورس؟', async () => { appState.courses = appState.courses.filter(c => c.id !== courseId); await savePublicNode(); renderAdminSection('courses'); renderPublicSections(); });
-      };
-      window.adminAddLessonToCourse = async function (e, courseId) {
-        e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
-        const course = appState.courses.find(c => c.id === courseId);
-        if (!course.lessons) course.lessons = [];
-        const rawUrl = e.target.lessonUrl.value.trim();
-        course.lessons.push({ id: 'les_' + Date.now(), title: e.target.lessonTitle.value.trim(), videoUrl: encodeMediaRef(rawUrl), isFree: e.target.lessonFree.checked });
-        await savePublicNode();
-        renderAdminSection('courses');
-        showToast('تمت إضافة المحاضرة', 'success');
-      };
       window.adminDeleteLesson = async function (courseId, lessonId) {
-        if (!isAuthorizedAdmin()) return;
         const course = appState.courses.find(c => c.id === courseId);
+        if (!course) return;
         course.lessons = course.lessons.filter(l => l.id !== lessonId);
         await savePublicNode();
         renderAdminSection('courses');
       };
-      window.adminAddExamToCourse = async function (e, courseId) {
+
+      window.adminAddCourseExam = async function (e, courseId) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
         const course = appState.courses.find(c => c.id === courseId);
-        const questions = e.target.examRawQuestions.value.trim().split('\n').map(line => { const p = line.split('|').map(x => x.trim()); return p.length >= 6 ? { q: p[0], options: [p[1], p[2], p[3], p[4]], answer: Math.max(0, Math.min(3, parseInt(p[5], 10) - 1)) } : null; }).filter(Boolean);
-        if (!questions.length) { showToast('تحقق من صيغة الأسئلة', 'error'); return; }
-        if (!course.exams) course.exams = [];
-        course.exams.push({ id: 'ex_' + Date.now(), title: e.target.examTitle.value.trim(), timing: e.target.examTiming.value, mandatory: e.target.examMandatory.checked, passingScore: Number(e.target.passingScore.value || 50), questions });
-        await savePublicNode();
-        renderAdminSection('courses');
-        showToast('تمت إضافة الامتحان', 'success');
-      };
-      window.adminDeleteExam = async function (courseId, examId) {
-        if (!isAuthorizedAdmin()) return;
-        const course = appState.courses.find(c => c.id === courseId);
-        course.exams = course.exams.filter(ex => ex.id !== examId);
+        if (!course) return;
+        const form = e.target;
+        course.exams.push({ id: 'cex_' + Date.now(), title: form.examTitle.value.trim(), timing: form.examTiming.value, mandatory: form.examMandatory.checked, passingScore: 50, questions: [] });
         await savePublicNode();
         renderAdminSection('courses');
       };
 
-      window.adminScanStudentAttendance = async function (e) {
+      window.adminAddExamQuestion = async function (e, courseId, examId) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
-        const scanned = document.getElementById('attScanCodeInput').value.trim().toUpperCase();
-        const st = appState.students.find(s => String(s.studentCode || '').toUpperCase() === scanned);
-        if (!st) { showToast('كود الطالب غير مسجل', 'error'); return; }
-        const grp = appState.groups.find(g => g.id === document.getElementById('attGroupSelect').value);
-        const crs = appState.courses.find(c => c.id === document.getElementById('attUnlockCourseSelect').value);
-        if (crs && !st.enrolledCourses.includes(crs.id)) st.enrolledCourses.push(crs.id);
-        st.notifications.unshift({ id: 'n_' + Date.now(), text: `تم تسجيل حضورك في السنتر وفتح كورس (${crs?.title || ''})`, date: new Date().toISOString().slice(0, 10), read: false });
-        appendStudentActivityLog(st, 'attendance', `حضور حصة السنتر: ${grp?.name || 'مجموعة السنتر'}`, `تم فتح كورس: ${crs?.title || '-'}`);
-        await saveStudentRecord(st);
-        appState.attendance.unshift({ id: 'att_' + Date.now(), studentCode: st.studentCode, studentName: st.name, groupName: grp?.name || '-', unlockedCourseTitle: crs?.title || '-', date: new Date().toLocaleString('ar-EG', { hour12: true }) });
+        const course = appState.courses.find(c => c.id === courseId);
+        const exam = (course?.exams || []).find(x => x.id === examId);
+        if (!exam) return;
+        const form = e.target;
+        exam.questions.push({ q: form.qText.value.trim(), options: [form.opt0.value.trim(), form.opt1.value.trim(), form.opt2.value.trim()], answer: Number(form.ans.value) });
+        await savePublicNode();
+        renderAdminSection('courses');
+      };
+
+      window.adminDeleteExam = async function (courseId, examId) {
+        const course = appState.courses.find(c => c.id === courseId);
+        if (!course) return;
+        course.exams = course.exams.filter(x => x.id !== examId);
+        await savePublicNode();
+        renderAdminSection('courses');
+      };
+
+      window.adminRegisterCenterAttendance = async function (e) {
+        e.preventDefault();
+        const codeVal = document.getElementById('scanStudentCodeInput').value.trim().toUpperCase();
+        const courseId = document.getElementById('attendanceCourseSelect').value;
+        const st = appState.students.find(s => s.studentCode.toUpperCase() === codeVal);
+        if (!st) { showToast('كود الطالب غير موجود!', 'error'); return; }
+        let unlockedTitle = '';
+        if (courseId) {
+          if (!st.enrolledCourses.includes(courseId)) st.enrolledCourses.push(courseId);
+          const cObj = appState.courses.find(c => c.id === courseId);
+          unlockedTitle = cObj ? cObj.title : '';
+          appendStudentActivityLog(st, 'attendance', 'حضور السنتر وتفعيل كورس', `تم فتح كورس: ${unlockedTitle}`);
+          await saveStudentRecord(st);
+        } else {
+          appendStudentActivityLog(st, 'attendance', 'تسجيل حضور في السنتر');
+          await saveStudentRecord(st);
+        }
+        appState.attendance.unshift({ id: 'att_' + Date.now(), studentCode: st.studentCode, studentName: st.name, unlockedCourseTitle: unlockedTitle, date: new Date().toLocaleString('ar-EG', { hour12: true }) });
         await saveAdminOnlyNode();
         renderAdminSection('center_attendance');
-        showToast(`تم تسجيل حضور ${st.name} وفتح الحصة!`, 'success');
+        showToast(`تم تسجيل حضور ${st.name}`, 'success');
       };
+
       window.printStudentCard = function () {
         document.body.classList.remove('print-mode-report', 'print-mode-codes');
         document.body.classList.add('print-mode-card');
@@ -3710,197 +3802,188 @@
         setTimeout(() => document.body.classList.remove('print-mode-card'), 1000);
       };
 
-      window.adminSavePaymentSettings = async function (e) {
-        e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
-        appState.settings.vodafoneCashNumber = document.getElementById('setVfCash').value.trim();
-        appState.settings.instapayAddress = document.getElementById('setInstapayAddr').value.trim();
-        await savePublicNode();
-        showToast('تم حفظ أرقام الدفع', 'success');
-      };
       window.adminApprovePayment = async function (payId) {
-        if (!isAuthorizedAdmin()) return;
-        const p = appState.paymentRequests.find(x => x.id === payId); if (!p || p.status !== 'pending') return;
-        p.status = 'approved';
-        await savePaymentRecord(p);
-        const st = appState.students.find(s => s.id === p.studentId);
+        const req = appState.paymentRequests.find(p => p.id === payId);
+        if (!req || req.status !== 'pending') return;
+        const st = appState.students.find(s => s.id === req.studentId);
         if (st) {
-          if (p.targetType === 'wallet') {
-            st.walletBalance = Number(st.walletBalance || 0) + Number(p.amount || 0);
-            appendStudentActivityLog(st, 'payment_approved', 'تأكيد شحن المحفظة من الإدارة', `تمت إضافة ${p.amount} ج.م`);
-          } else if (p.targetId && !st.enrolledCourses.includes(p.targetId)) {
-            st.enrolledCourses.push(p.targetId);
-            appendStudentActivityLog(st, 'payment_approved', 'تأكيد شراء كورس من الإدارة', p.targetTitle);
+          if (req.targetType === 'wallet') {
+            st.walletBalance = Number(st.walletBalance || 0) + Number(req.amount || 0);
+            appendStudentActivityLog(st, 'payment_approved', 'تأكيد شحن المحفظة', `تمت إضافة ${req.amount} ج.م (${req.method})`);
+          } else if (req.targetType === 'course' && req.targetId && !st.enrolledCourses.includes(req.targetId)) {
+            st.enrolledCourses.push(req.targetId);
+            appendStudentActivityLog(st, 'payment_approved', 'تأكيد اشتراك كورس', `${req.targetTitle} (${req.method})`);
           }
           await saveStudentRecord(st);
         }
+        req.status = 'approved';
+        await savePaymentRecord(req);
         renderAdminSection('payments');
-        showToast('تم تأكيد الدفع!', 'success');
-      };
-      window.adminRejectPayment = async function (payId) {
-        if (!isAuthorizedAdmin()) return;
-        const p = appState.paymentRequests.find(x => x.id === payId);
-        if (p) { p.status = 'rejected'; await savePaymentRecord(p); renderAdminSection('payments'); }
+        showToast('تم تأكيد الدفع', 'success');
       };
 
-      window.forceLogoutStudentDevices = async function (stId) {
-        if (!isAuthorizedAdmin()) return;
-        const st = appState.students.find(s => s.id === stId);
-        if (st) {
-          st.activeDevices = [];
-          appendStudentActivityLog(st, 'security', 'إخراج الطالب من جميع الأجهزة بواسطة المعلم');
-          await saveStudentRecord(st);
+      window.adminRejectPayment = async function (payId) {
+        const req = appState.paymentRequests.find(p => p.id === payId);
+        if (!req) return;
+        req.status = 'rejected';
+        await savePaymentRecord(req);
+        renderAdminSection('payments');
+      };
+
+      window.forceLogoutStudentDevices = async function (studentId) {
+        const st = appState.students.find(s => s.id === studentId);
+        if (!st) return;
+        st.activeDevices = [];
+        appendStudentActivityLog(st, 'admin_logout', 'إخراج الطالب من جميع الأجهزة بواسطة المعلم');
+        await saveStudentRecord(st);
+        renderAdminSection('users');
+        showToast('تم إخراج الطالب من جميع الأجهزة', 'success');
+      };
+
+      window.toggleSuspendStudent = async function (studentId) {
+        const st = appState.students.find(s => s.id === studentId);
+        if (!st) return;
+        st.suspended = !st.suspended;
+        if (st.suspended) st.activeDevices = [];
+        appendStudentActivityLog(st, 'admin_suspend', st.suspended ? 'إيقاف حساب الطالب مؤقتاً' : 'إعادة تفعيل حساب الطالب');
+        await saveStudentRecord(st);
+        renderAdminSection('users');
+      };
+
+      window.adminDeleteStudent = function (studentId) {
+        showConfirmModal('حذف الطالب', 'حذف حساب الطالب نهائياً؟', async () => {
+          appState.students = appState.students.filter(s => s.id !== studentId);
+          if (firebaseDb && isAuthorizedAdmin()) await firebaseDb.ref(`alhoot_students_v4/${studentId}`).remove();
           renderAdminSection('users');
-          showToast('تم إخراج الطالب من جميع الأجهزة!', 'success');
-        }
+        });
       };
-      window.toggleSuspendStudent = async function (stId) {
-        if (!isAuthorizedAdmin()) return;
-        const st = appState.students.find(s => s.id === stId);
-        if (st) {
-          st.suspended = !st.suspended;
-          if (st.suspended) st.activeDevices = [];
-          appendStudentActivityLog(st, 'security', st.suspended ? 'إيقاف حساب الطالب من الإدارة' : 'تفعيل حساب الطالب من الإدارة');
-          await saveStudentRecord(st);
-          renderAdminSection('users');
-        }
-      };
-      window.adminDeleteStudent = function (stId) {
-        if (!isAuthorizedAdmin() || !firebaseDb) return;
-        showConfirmModal('حذف الطالب', 'حذف حساب الطالب نهائياً؟', async () => { await firebaseDb.ref(`alhoot_students_v4/${stId}`).remove(); renderAdminSection('users'); });
-      };
-      window.sendStudentNotification = async function (e, stId) {
+
+      window.sendStudentNotification = async function (e, studentId) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
-        const st = appState.students.find(s => s.id === stId);
-        const txt = e.target.notifMsg.value.trim();
-        st.notifications.unshift({ id: 'n_' + Date.now(), text: txt, date: new Date().toISOString().slice(0, 10), read: false });
-        appendStudentActivityLog(st, 'notification', 'استلام إشعار من المعلم', txt);
+        const st = appState.students.find(s => s.id === studentId);
+        if (!st) return;
+        const msg = e.target.notifMsg.value.trim();
+        st.notifications.unshift({ id: 'n_' + Date.now(), text: msg, date: new Date().toISOString().slice(0, 10), read: false });
+        appendStudentActivityLog(st, 'notification', 'إشعار وارد من المعلم', msg);
         await saveStudentRecord(st);
         e.target.reset();
-        showToast('تم إرسال الإشعار للطالب', 'success');
+        showToast('تم إرسال الإشعار', 'success');
       };
 
-      window.handleNewTeacherPhotoUpload = function (e) { const f = e.target.files[0]; if (f) compressImageFile(f, 450, (b) => { newTeacherPhotoBase64 = b; }); };
+      window.handleNewTeacherPhotoUpload = function (e) { const file = e.target.files[0]; if (file) compressImageFile(file, 450, (b) => { newTeacherPhotoBase64 = b; showToast('تم تحميل صورة المعلم', 'success'); }); };
       window.adminAddTeacher = async function (e) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
         const name = document.getElementById('newTeacherName').value.trim();
-        appState.teachers.push({ id: 't_' + Date.now(), name, role: document.getElementById('newTeacherRole').value.trim(), photo: newTeacherPhotoBase64 || createDefaultTeacherPortrait(name) });
+        appState.teachers.push({ id: 't_' + Date.now(), name, role: document.getElementById('newTeacherRole').value.trim(), bio: document.getElementById('newTeacherBio').value.trim(), photo: newTeacherPhotoBase64 || createDefaultTeacherPortrait(name) });
         await savePublicNode();
         renderAdminSection('teachers');
-        renderPublicSections();
       };
-      window.adminDeleteTeacher = async function (tid) {
-        if (!isAuthorizedAdmin()) return;
-        appState.teachers = appState.teachers.filter(t => t.id !== tid);
+      window.openEditTeacherModal = function (id) {
+        const t = appState.teachers.find(x => x.id === id);
+        if (!t) return;
+        document.getElementById('adminEditModalTitle').textContent = 'تعديل المعلم';
+        document.getElementById('adminEditModalBody').innerHTML = `<form onsubmit="saveEditedTeacher(event, '${escapeHtml(t.id)}')" class="space-y-4"><input id="editTeacherName" type="text" required value="${escapeHtml(t.name)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 text-xs font-bold" /><input id="editTeacherRole" type="text" required value="${escapeHtml(t.role)}" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 text-xs font-bold" /><textarea id="editTeacherBio" rows="2" class="w-full px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900 text-xs">${escapeHtml(t.bio || '')}</textarea><button type="submit" class="btn-primary w-full py-3 rounded-2xl text-xs font-extrabold">حفظ</button></form>`;
+        openModal('adminEditModal');
+      };
+      window.saveEditedTeacher = async function (e, id) {
+        e.preventDefault();
+        const t = appState.teachers.find(x => x.id === id);
+        if (!t) return;
+        t.name = document.getElementById('editTeacherName').value.trim();
+        t.role = document.getElementById('editTeacherRole').value.trim();
+        t.bio = document.getElementById('editTeacherBio').value.trim();
+        await savePublicNode();
+        closeModal('adminEditModal');
+        renderAdminSection('teachers');
+      };
+      window.adminDeleteTeacher = async function (id) {
+        appState.teachers = appState.teachers.filter(t => t.id !== id);
         await savePublicNode();
         renderAdminSection('teachers');
-        renderPublicSections();
       };
 
       window.adminGenerateCodes = async function (e) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
-        const type = document.getElementById('codeTypeSelect').value;
-        const count = Math.min(100, Math.max(1, Number(document.getElementById('codeCountInput').value)));
-        const courseId = document.getElementById('codeCourseSelect').value;
-        const walletAmount = Number(document.getElementById('codeWalletAmount')?.value || 100);
+        const target = document.getElementById('codeGenTarget').value;
+        const count = Number(document.getElementById('codeGenCount').value);
+        const walletAmt = Number(document.getElementById('codeGenWalletAmt').value || 100);
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
         for (let i = 0; i < count; i++) {
-          const codeStr = `HOOT-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-          await saveCodeRecord({ code: codeStr, type, courseId, walletAmount, usedBy: null, createdAt: new Date().toLocaleString('ar-EG', { hour12: true }) });
+          let rnd = '';
+          for (let j = 0; j < 6; j++) rnd += chars[Math.floor(Math.random() * chars.length)];
+          const codeStr = `HOOT-${rnd}`;
+          const codeObj = target === 'wallet' ? { code: codeStr, type: 'wallet', walletAmount: walletAmt, usedBy: '' } : { code: codeStr, type: 'course', courseId: target, usedBy: '' };
+          appState.codes.unshift(codeObj);
+          await saveCodeRecord(codeObj);
         }
-        codeFilterTarget = type === 'wallet' ? 'wallet' : courseId;
-        codeFilterStatus = 'available';
         renderAdminSection('codes');
-        showToast(`تم توليد ${count} كود بأمان!`, 'success');
-      };
-
-      window.adminDeleteCode = async function (codeStr) {
-        if (!isAuthorizedAdmin() || !firebaseDb) return;
-        const key = String(codeStr).toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-        await firebaseDb.ref(`alhoot_codes_v4/${key}`).remove();
-        showToast('تم حذف الكود', 'info');
-      };
-
-      window.printFilteredCodesPdf = function () {
-        document.body.classList.remove('print-mode-card', 'print-mode-report');
-        document.body.classList.add('print-mode-codes');
-        window.print();
-        setTimeout(() => document.body.classList.remove('print-mode-codes'), 1000);
-      };
-
-      window.exportFilteredCodesExcel = function () {
-        const allCodes = appState.codes || [];
-        const filteredCodes = allCodes.filter(c => {
-          const matchTarget = codeFilterTarget === 'all' || (codeFilterTarget === 'wallet' && c.type === 'wallet') || (codeFilterTarget === c.courseId);
-          const matchStatus = codeFilterStatus === 'all' || (codeFilterStatus === 'available' && !c.usedBy) || (codeFilterStatus === 'used' && Boolean(c.usedBy));
-          return matchTarget && matchStatus;
-        });
-        const rows = filteredCodes.map(c => {
-          const targetTitle = c.type === 'wallet' ? `شحن محفظة ${c.walletAmount} ج.م` : (c.courseId === 'all' ? 'جميع الكورسات' : (appState.courses.find(x => x.id === c.courseId)?.title || c.courseId));
-          return `<tr><td>${escapeHtml(c.code)}</td><td>${escapeHtml(targetTitle)}</td><td>${c.usedBy ? 'مستخدم: ' + escapeHtml(c.usedBy) : 'متاح'}</td></tr>`;
-        }).join('');
-        const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl"><head><meta charset="UTF-8" /></head><body dir="rtl"><table border="1" cellpadding="6" cellspacing="0"><tr style="background:#0284c7;color:#fff;font-weight:bold;"><th>الكود</th><th>الكورس / القيمة</th><th>الحالة</th></tr>${rows}</table></body></html>`;
-        triggerBlobDownload(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' }), `اكواد_منصة_الحوت_${new Date().toISOString().slice(0, 10)}.xls`);
-        showToast('تم تصدير الأكواد بصيغة Excel بنجاح!', 'success');
+        showToast(`تم توليد ${count} كود`, 'success');
       };
 
       window.adminAddGroup = async function (e) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
-        appState.groups.push({ id: 'grp_' + Date.now(), name: document.getElementById('groupNameInput').value.trim(), gradeId: document.getElementById('groupGradeSelect').value, schedule: document.getElementById('groupScheduleInput').value.trim() });
+        appState.groups.push({ id: 'grp_' + Date.now(), name: document.getElementById('newGroupName').value.trim(), gradeId: document.getElementById('newGroupGrade').value });
         await savePublicNode();
         renderAdminSection('groups');
       };
-      window.adminDeleteGroup = async function (gid) {
-        if (!isAuthorizedAdmin()) return;
-        appState.groups = appState.groups.filter(g => g.id !== gid);
+      window.adminDeleteGroup = async function (id) {
+        appState.groups = appState.groups.filter(g => g.id !== id);
         await savePublicNode();
         renderAdminSection('groups');
       };
-      window.selectThemePreset = async function (tid) {
-        if (!isAuthorizedAdmin()) return;
-        const p = THEME_PRESETS.find(t => t.id === tid); if (!p) return;
-        appState.settings.themeId = p.id; appState.settings.primaryColor = p.primary;
-        applyBrandingAndTheme(); await savePublicNode(); renderAdminSection('appearance');
+
+      window.adminSelectThemePreset = async function (id, hex) {
+        appState.settings.themeId = id; appState.settings.primaryColor = hex;
+        applyBrandingAndTheme();
+        await savePublicNode();
+        renderAdminSection('appearance');
       };
       window.handleTeacherImageUpload = function (e) {
-        if (!isAuthorizedAdmin()) return;
-        const f = e.target.files[0];
-        if (f) compressImageFile(f, 600, async (b) => { appState.settings.teacherImage = b; applyBrandingAndTheme(); await savePublicNode(); showToast('تم تحديث الصورة', 'success'); });
+        const file = e.target.files[0];
+        if (file) compressImageFile(file, 450, async (b) => { appState.settings.teacherImage = b; document.getElementById('adminTeacherPreview').src = b; applyBrandingAndTheme(); await savePublicNode(); });
       };
+
       window.adminSaveSettings = async function (e) {
         e.preventDefault();
-        if (!isAuthorizedAdmin()) return;
-        appState.settings.platformName = document.getElementById('setPlatformName').value.trim();
-        appState.settings.subtitle = document.getElementById('setSubtitle').value.trim();
-        appState.settings.supervisor = document.getElementById('setSupervisor').value.trim();
-        appState.settings.whatsapp = document.getElementById('setWhatsapp').value.trim();
-        appState.settings.announcement = document.getElementById('setAnnouncement').value.trim();
-        applyBrandingAndTheme(); await savePublicNode(); showToast('تم حفظ الإعدادات', 'success');
+        const s = appState.settings;
+        s.platformName = document.getElementById('setPlatformName').value.trim();
+        s.subtitle = document.getElementById('setSubtitle').value.trim();
+        s.supervisor = document.getElementById('setSupervisor').value.trim();
+        s.whatsapp = document.getElementById('setWhatsapp').value.trim();
+        s.vodafoneCashNumber = document.getElementById('setVfNumber').value.trim();
+        s.instapayAddress = document.getElementById('setIpAddress').value.trim();
+        s.announcement = document.getElementById('setAnnouncement').value.trim();
+        applyBrandingAndTheme();
+        await savePublicNode();
+        showToast('تم حفظ الإعدادات', 'success');
       };
 
-      // 17. Instant Boot Sequence (0ms Render + Background Cloud Sync)
-      if (safeGetStorage(localStorage, 'alhoot_dark_mode') === '1') {
-        document.documentElement.classList.add('dark');
-        const iconClass = 'fa-solid fa-sun text-amber-400';
-        if (document.getElementById('themeIcon')) document.getElementById('themeIcon').className = iconClass;
-        if (document.getElementById('adminThemeIcon')) document.getElementById('adminThemeIcon').className = iconClass;
+      // 17. Instant Boot Execution (0ms Render + Background Cloud Sync)
+      function bootApplication() {
+        hydrateFromFastCache();
+        if (safeGetStorage(localStorage, 'alhoot_dark_mode') === '1') {
+          document.documentElement.classList.add('dark');
+          if (document.getElementById('themeIcon')) document.getElementById('themeIcon').className = 'fa-solid fa-sun text-amber-400';
+          if (document.getElementById('adminThemeIcon')) document.getElementById('adminThemeIcon').className = 'fa-solid fa-sun text-amber-400';
+        }
+        applyBrandingAndTheme();
+        renderPublicSections();
+        updateAuthUI();
+
+        // Dismiss boot splash immediately after first paint
+        if (typeof window._dismissBootSplash === 'function') {
+          requestAnimationFrame(() => window._dismissBootSplash());
+        }
+
+        // Fetch fresh data in background without blocking UI
+        fastFetchPublicRest();
+        initSecuredFirebaseAuth();
       }
 
-      // Render immediately from cache / defaults with zero network blocking
-      hydrateFromFastCache();
-      applyBrandingAndTheme();
-      updateAuthUI();
-      renderPublicSections();
-
-      // Fire ultra-fast REST fetch + initialize deferred Firebase SDK in background
-      fastFetchPublicRest();
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initSecuredFirebaseAuth);
+        document.addEventListener('DOMContentLoaded', bootApplication);
       } else {
-        initSecuredFirebaseAuth();
+        bootApplication();
       }
     })();
   </script>
