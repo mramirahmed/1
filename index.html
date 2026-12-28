@@ -764,13 +764,7 @@
  <img id="heroTeacherImg" src="" alt="مستر أمير أحمد" fetchpriority="high" decoding="async" class="teacher-frame-img object-contain" />
  </div>
  </div>
- <div id="heroTeacherInfoPill" class="mt-4 mx-auto max-w-xs sm:max-w-sm liquid-glass rounded-2xl px-4 py-3 text-center border border-theme/25 shadow-lg">
- <div id="heroCardBadge" class="inline-block px-3 py-0.5 rounded-full bg-theme-soft text-theme text-[11px] font-black mb-1">
- <i class="fa-solid fa-newspaper ml-1"></i> معد المادة بجريدة الجمهورية
- </div>
- <h2 id="heroCardTeacherName" class="text-base sm:text-xl font-black leading-tight">مستر أمير أحمد</h2>
- <p id="heroCardTeacherRole" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-300 font-bold mt-0.5">خبير تدريس التاريخ للمرحلة الثانوية</p>
- </div>
+
  </div>
  </div>
  </section>
@@ -2127,7 +2121,7 @@
  }
  document.getElementById('heroSupervisor').textContent = s.supervisor;
  document.getElementById('heroSubtitleBadge').textContent = s.subtitle;
- document.getElementById('heroCardTeacherName').textContent = s.supervisor;
+ const heroCardTeacherNameEl = document.getElementById('heroCardTeacherName'); if (heroCardTeacherNameEl) heroCardTeacherNameEl.textContent = s.supervisor;
  document.getElementById('announcementText').textContent = s.announcement;
  const teacherImgEl = document.getElementById('heroTeacherImg');
  teacherImgEl.src = sanitizeUrl(s.teacherImage) || createDefaultTeacherPortrait();
@@ -2141,8 +2135,8 @@
  document.getElementById('heroMainTitle').innerHTML = `${escapeHtml(ui.heroTitlePart1)} <span class="text-theme">${escapeHtml(ui.heroTitleHighlight)}</span> ${escapeHtml(ui.heroTitlePart2)} <span class="underline decoration-sky-400/60 decoration-4 underline-offset-8">${escapeHtml(ui.heroTitleUnderlined)}</span>`;
  document.getElementById('heroMainDesc').textContent = ui.heroDescription;
  document.getElementById('heroCtaText').textContent = ui.heroCtaButton;
- document.getElementById('heroCardBadge').innerHTML = `<i class="fa-solid fa-newspaper ml-1"></i> ${escapeHtml(ui.teacherCardBadge)}`;
- document.getElementById('heroCardTeacherRole').textContent = ui.teacherCardRole;
+ const heroCardBadgeEl = document.getElementById('heroCardBadge'); if (heroCardBadgeEl) heroCardBadgeEl.innerHTML = `<i class="fa-solid fa-newspaper ml-1"></i> ${escapeHtml(ui.teacherCardBadge)}`;
+ const heroCardTeacherRoleEl = document.getElementById('heroCardTeacherRole'); if (heroCardTeacherRoleEl) heroCardTeacherRoleEl.textContent = ui.teacherCardRole;
  const statStudentsNum = document.getElementById('statStudentsNum');
  if (statStudentsNum) statStudentsNum.textContent = ui.stat1Value;
  const statStudentsLabel = document.getElementById('statStudentsLabel');
@@ -4733,10 +4727,7 @@
  <h3 class="text-base font-black"><i class="fa-solid fa-user-tie text-theme ml-1.5"></i> إطار وصورة المعلم في الصفحة الرئيسية</h3>
  <p class="text-xs text-slate-500 font-bold mt-0.5">اختر الشكل الذي يعجبك وارفع صورتك بداخله (يدعم صور PNG الشفافة والصور العادية)</p>
  </div>
- <label class="flex items-center gap-2 cursor-pointer text-xs font-black px-3 py-2 rounded-xl bg-white/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
- <input id="tfShowBadgeChk" type="checkbox" ${appState.settings.teacherFrameShowBadge !== false ? 'checked' : ''} onchange="adminToggleTeacherBadge(this.checked)" class="w-4 h-4 accent-sky-600" />
- <span>إظهار شريط الاسم أسفل الإطار</span>
- </label>
+
  </div>
 
  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
